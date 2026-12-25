@@ -1,0 +1,6 @@
+{"role":"user","content":"我们想把外网接进公司内网，没有公网 IP 怎么办？","ts":1}
+{"role":"assistant","content":"可以先试组网工具；Tailscale 在大陆走海外中继会慢，也可以试试蒲公英。","ts":2}
+{"role":"user","content":"路由器端口映射能不能做？","ts":3}
+{"role":"assistant","content":"如果 WAN 口有公网 IPv4，就可以在路由器做映射：外网 18080 到内网 8080。","ts":4}
+{"role":"user","content":"映射好了，外网通了。","ts":5}
+{"role":"assistant","content":"那记得配 DDNS，因为重新拨号 IP 会变。","ts":6}

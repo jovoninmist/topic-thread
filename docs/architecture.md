@@ -1,0 +1,79 @@
+# Architecture
+
+> Current state: Phase 0 monorepo skeleton. The DSH adapter works; the shared core/protocol extraction is Phase 1. Other adapters are planned.
+
+## Goals
+
+Topic Thread gives coding agents durable, local, evidence-backed memory of a long session:
+
+1. **Ingest** real user/assistant turns (not injected context, tool output or aborted turns).
+2. **Build** a graph of topics, events, facts and decisions with edges and evidence.
+3. **Route** a question to 1–2 topic cards, injected before the next model step.
+4. **Update** the graph after a turn with a background judge.
+5. **Stay local** — SQLite + local retrieval; only the judge calls a model.
+
+## Layers
+
+```text
+┌──────────────────────────────────────────────────────────┐
+│ Host adapters    integrations/dsh, claude-code, codex,   │
+│                  hermes, generic-mcp                     │
+│   host lifecycle · hooks · tools · skill · config        │
+├──────────────────────────────────────────────────────────┤
+│ Shared core      packages/core (Phase 1)                 │
+│   store · route · extract · judge · transcript           │
+│   settings · LLM bridge                                  │
+├──────────────────────────────────────────────────────────┤
+│ Contract         packages/protocol (Phase 1)             │
+│   node/edge/card/scope types · JSON Schema · migrations  │
+└──────────────────────────────────────────────────────────┘
+        CLI (Phase 2)      MCP server (Phase 2)
+```
+
+## Host lifecycle
+
+```text
+user message
+   │
+   ├─ host pre-prompt hook ──▶ build context from local graph (no model call)
+   │                           inject topic card(s)
+   │
+   ├─ model answers
+   │
+   └─ turn end hook ─────────▶ store messages (idempotent)
+                               judge call (host/environment model)
+                               merge topic/facts/decisions
+                               record judged_turns status
+```
+
+Hosts without a pre-prompt hook only get MCP tools: the agent calls `topic_route` itself. This is not called automatic injection.
+
+## Key decisions
+
+- **Single Node 24 core** with the Python upstream preserved in `legacy/python/`: see [ADR 0002](adr/0002-canonical-core.md).
+- **Monorepo root**: see [ADR 0001](adr/0001-monorepo.md).
+- **Host adapters are thin** and implement [the adapter contract](adapter-contract.md): see [ADR 0003](adr/0003-host-adapter-contract.md).
+- **Default judge** follows the host environment model. `local` is an explicit opt-in to an OpenAI-compatible endpoint. No hard-coded `127.0.0.1:8080` default.
+- **MCP** is the universal tool surface; DSH can also use native tools for a better UX. See [mcp.md](mcp.md).
+- **Shared storage**: canonical local DB `~/.topic-thread/graph.db` with host-prefixed scopes; the existing DSH DB is preserved and can be migrated or used via `--db`. The DSH bundle currently uses its `$DSH_HOME/storages/topic-threads/graph.db` path.
+
+## Package map
+
+| Package / dir | Purpose | Status |
+|---|---|---|
+| `packages/protocol` | Schema and shared types; no host code | Planned Phase 1 |
+| `packages/core` | Graph store, routing, extraction, judge, transcript, settings | Planned Phase 1 (extracted from DSH `lib/core`) |
+| `packages/cli` | `topic-thread` CLI for humans/agents without MCP | Planned Phase 2 |
+| `packages/mcp` | stdio MCP server | Planned Phase 2 |
+| `integrations/dsh` | DSH native bundle: hooks, tools, commands, panel | Available pre-release |
+| `integrations/claude-code` | Claude Code plugin (hooks/skill/MCP) | Planned Phase 3 |
+| `integrations/codex` | Codex skill/AGENTS/MCP (plugin if supported) | Planned Phase 3 |
+| `integrations/hermes` | Hermes plugin/hooks/skill/MCP | Planned Phase 3 |
+| `integrations/generic-mcp` | Install snippets for MCP clients | Planned Phase 3 |
+| `legacy/python` | Upstream Python/CLI/MCP source | Reference, MIT |
+
+## Non-goals (v1)
+
+- Hosted service, cloud sync, multi-user database.
+- Automatic injection in hosts that have no pre-prompt hook.
+- Storing secrets in the graph or database.

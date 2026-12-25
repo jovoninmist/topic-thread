@@ -1,63 +1,16 @@
 {
-  "name": "dsh-topic-threads",
+  "name": "topic-thread",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
-  "description": "Local topic memory for DeepSeek Harness: a per-conversation topic graph, automatic topic-card injection, background judge updates, tools, commands, and a browse/search panel.",
+  "description": "Local-first long-conversation topic memory; a shared core and host adapters for DSH, Claude Code, Codex, Hermes and MCP clients.",
   "license": "MIT",
-  "author": "jovon and contributors",
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "deepseek-harness",
-    "conversation-memory",
-    "topic-memory",
-    "knowledge-graph",
-    "local-first"
-  ],
-  "publishConfig": {
-    "access": "public"
-  },
+  "packageManager": "pnpm@11.11.0",
   "engines": {
-    "node": ">=24.0.0",
-    "dsh": ">=0.2.2-rc.3 <0.3.0"
-  },
-  "exports": {
-    ".": "./index.js",
-    "./client": "./client.js",
-    "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "index.js",
-    "client.js",
-    "cordis.patch.yml",
-    "lib",
-    "locale/*.json",
-    "docs",
-    "icon.svg",
-    "README.md",
-    "VERIFICATION.md",
-    "LICENSE"
-  ],
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-plugin-manager",
-        "@deepseek-ai/dsh-client-ui-renderer"
-      ]
-    }
+    "node": ">=24.0.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "check": "node --check index.js && node --check client.js"
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm -r --if-present check"
   }
 }

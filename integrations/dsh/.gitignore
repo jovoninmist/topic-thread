@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+.npm-cache/
+coverage/
+dist/
+scripts/live_smoke.log
+.DS_Store

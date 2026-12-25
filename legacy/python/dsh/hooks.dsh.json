@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {"command": "python3 $HOME/.dsh/topic-threads/dsh_hook.py prompt"}
+    ],
+    "Stop": [
+      {"command": "python3 $HOME/.dsh/topic-threads/dsh_hook.py stop"}
+    ]
+  }
+}

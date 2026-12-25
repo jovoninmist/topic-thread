@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and documentation
+    url: https://github.com/jovon-hot/topic-thread/blob/main/SUPPORT.md
+    about: Read the docs before opening an issue.
+  - name: Report a security vulnerability
+    url: https://github.com/jovon-hot/topic-thread/security/advisories/new
+    about: Please report vulnerabilities privately; never include secrets or private conversations.

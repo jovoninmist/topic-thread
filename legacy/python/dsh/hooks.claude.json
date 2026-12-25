@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {"matcher": "", "hooks": [{"type": "command", "command": "python3 \"$HOME/.dsh/topic-threads/dsh_hook.py\" prompt"}]}
+    ],
+    "Stop": [
+      {"matcher": "", "hooks": [{"type": "command", "command": "python3 \"$HOME/.dsh/topic-threads/dsh_hook.py\" stop"}]}
+    ]
+  }
+}

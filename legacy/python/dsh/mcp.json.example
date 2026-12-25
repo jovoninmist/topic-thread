@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "topic-threads": {
+      "command": "topic-threads",
+      "args": ["serve", "--db", "/Users/you/.topic-threads/dsh.db", "--transport", "stdio"]
+    }
+  }
+}

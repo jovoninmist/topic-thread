@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- GitHub-standard monorepo skeleton: root docs, CI, issue/PR templates, security policy, ADRs.
+- Imported upstream `topic-threads` v0.3.0 source into `legacy/python/` with its MIT notice.
+- Moved the existing DSH native bundle into `integrations/dsh/`; package name remains `dsh-topic-threads`.
+- Host adapter directories and support matrix (Claude Code, Codex, Hermes, generic MCP) — planned, not yet implemented.
+
+### Changed
+
+- Public default judge is `judgeMode: dsh` (reuse the current DSH environment model); `local` is an explicit option.
+- DSH public docs and tarball contents no longer include private session records or absolute user paths.
+
+## Earlier history
+
+- `dsh-topic-threads` 0.1.0: native DSH bundle with automatic pre-step injection, post-turn judge, 7 tools, commands and a sidebar panel. 29 tests.
+- Upstream `topic-threads` 0.3.0 (MIT): Python CLI, MCP server, hooks, skills and web panel; preserved under `legacy/python/`.

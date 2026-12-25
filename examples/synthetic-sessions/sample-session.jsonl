@@ -1,0 +1,4 @@
+{"role":"user","text":"We need to plan the launch. I suggest Friday, starting with 10% traffic and full rollout next Monday."}
+{"role":"assistant","text":"Agreed: Friday launch, 10% canary first, full rollout next Monday. I will prepare the checklist."}
+{"role":"user","text":"Also, who is responsible for the rollback plan?"}
+{"role":"assistant","text":"The release owner drafts the rollback plan by Thursday."}

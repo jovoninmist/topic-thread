@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a new host adapter, capability or improvement
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and why is the current behavior insufficient?
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host (if adapter-related)
+      placeholder: "Claude Code / Codex / Hermes / Cursor / ..."
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I described whether automatic injection/update is available in this host.
+          required: false

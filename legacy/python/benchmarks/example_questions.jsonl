@@ -1,0 +1,4 @@
+{"id":"f1","type":"fact","q":"路由器端口映射的外网端口是多少？","need":[["18080"]]}
+{"id":"f2","type":"fact","q":"映射后重新拨号要注意什么？","need":[["ddns"]]}
+{"id":"d1","type":"decision","q":"最后做了什么让外网通了？","need":[["映射"]]}
+{"id":"a1","type":"abstain","q":"这台路由器的 CPU 型号是什么？","abstain":true}

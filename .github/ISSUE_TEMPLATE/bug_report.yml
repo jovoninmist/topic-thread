@@ -1,0 +1,51 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove private conversation text, API keys and database files before posting.
+        This project is pre-release; include the exact host and adapter versions.
+  - type: input
+    id: host
+    attributes:
+      label: Host and version
+      placeholder: "DSH 0.2.2-rc.3 / Claude Code 2.x / Codex x.y"
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter
+      placeholder: "dsh-topic-threads 0.1.0 / claude-code / codex / hermes / generic MCP"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a synthetic conversation when possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and logs
+      description: Remove keys, tokens, private session IDs and real conversation content.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed secrets and private conversation data from this report.
+          required: true
+        - label: I searched existing issues for this problem.
+          required: false

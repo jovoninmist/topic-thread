@@ -1,0 +1,38 @@
+name: Legacy Python
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "legacy/python/**"
+      - ".github/workflows/legacy-python.yml"
+  pull_request:
+    paths:
+      - "legacy/python/**"
+      - ".github/workflows/legacy-python.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: legacy/python
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install upstream package
+        run: python -m pip install -e ".[mcp]"
+
+      - name: Upstream tests
+        run: python -m unittest discover -s tests -v

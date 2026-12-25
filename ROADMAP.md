@@ -1,0 +1,28 @@
+# Roadmap
+
+## Status
+
+- **Phase 0 — repository skeleton** (current): monorepo root, DSH move, legacy Python import, GitHub files and CI.
+- **Phase 1 — shared core + protocol**: extract `@topic-thread/core` and `@topic-thread/protocol`; DSH uses the core.
+- **Phase 2 — CLI + MCP**: Node `topic-thread` CLI and stdio MCP server.
+- **Phase 3 — host adapters**: Claude Code, Codex, Hermes, generic MCP.
+- **Phase 4 — release**: npm, GitHub Release, plugin marketplaces and docs site.
+
+## Host support targets
+
+| Host | Planned integration | Auto inject | Auto update |
+|---|---|---|---|
+| DSH | native bundle | yes | yes |
+| Claude Code | plugin hooks + skill + MCP | yes (when hooks are enabled) | yes (Stop hook) |
+| Codex | skill/AGENTS + MCP; plugin if current Codex supports it | to be confirmed | MCP write/plugin hook |
+| Hermes | plugin/hooks + skill + MCP | to be confirmed | to be confirmed |
+| generic MCP hosts | MCP tools + skill | no | manual MCP write tool |
+
+Auto-injection is only promised where a host provides a pre-prompt hook. See [docs/host-support.md](docs/host-support.md).
+
+## Non-goals
+
+- No hosted service or cloud sync in the first release.
+- No shared multi-user server.
+- No automatic injection for hosts without a prompt hook.
+- No hidden telemetry.
