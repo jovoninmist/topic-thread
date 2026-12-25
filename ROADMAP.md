@@ -5,8 +5,8 @@
 - **Phase 0 — repository skeleton** (done): monorepo root, DSH move, legacy Python import, GitHub files and CI.
 - **Phase 1 — shared core + protocol** (done): `@topic-thread/core` and `@topic-thread/protocol` extracted; DSH uses the core; 29 DSH + 3 protocol tests pass.
 - **Phase 2 — CLI + MCP** (done): Node `topic-thread` CLI and stdio MCP server (7 read-only tools); 3 CLI + 2 MCP tests.
-- **Phase 3 — host adapters** (pre-release): Claude Code auto-inject hook (synthetic test), Codex plugin/skill/MCP config, Hermes skill/MCP config, generic-MCP config. No live Claude/Codex/Hermes CLI validation; non-DSH auto-update not implemented.
-- **Phase 4 — release** (not started): npm, GitHub Release, plugin marketplaces, docs site; Claude/Codex/Hermes auto-update and live host verification still needed.
+- **Phase 3 — host adapters** (pre-release): Claude Code auto-inject + Stop auto-update hooks (synthetic tests; explicit judge endpoint), Codex plugin/skill/MCP config, Hermes skill/MCP config, generic-MCP config. No live Claude/Codex/Hermes CLI validation; Codex/Hermes auto-update not implemented.
+- **Phase 4 — release** (not started): npm, GitHub Release, plugin marketplaces, docs site; live host verification and Codex/Hermes auto-update still needed.
 
 ## Host support targets
 

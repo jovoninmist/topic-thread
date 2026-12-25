@@ -1,6 +1,6 @@
 # Architecture
 
-> Current state: Phase 3 pre-release — shared core/protocol, Node CLI and stdio MCP server are available. Adapter files exist for DSH (fully automatic), Claude Code (tested hook), Codex/Hermes/generic MCP (tool-based). No live Claude/Codex/Hermes CLI validation yet; non-DSH auto-update is not implemented. 43 tests pass.
+> Current state: Phase 3 pre-release — shared core/protocol, Node CLI and stdio MCP server are available. Adapter files exist for DSH (fully automatic), Claude Code (synthetic-tested auto-inject + Stop auto-update; explicit judge endpoint), Codex/Hermes/generic MCP (tool-based). No live Claude/Codex/Hermes CLI validation yet; Codex/Hermes auto-update is not implemented. 47 tests pass.
 
 ## Goals
 
@@ -66,7 +66,7 @@ Hosts without a pre-prompt hook only get MCP tools: the agent calls `topic_route
 | `packages/cli` | `topic-thread` CLI for humans/agents without MCP (including explicit `ingest`) | Available pre-release |
 | `packages/mcp` | stdio MCP server (7 read-only tools; `topic_ingest` with `--allow-write`) | Available pre-release |
 | `integrations/dsh` | DSH native bundle: hooks, tools, commands, panel | Available pre-release |
-| `integrations/claude-code` | Claude Code plugin: auto-inject hook + skill + optional MCP | Pre-release adapter (synthetic hook test) |
+| `integrations/claude-code` | Claude Code plugin: auto-inject + Stop update hooks + skill + optional MCP | Pre-release adapter (synthetic hook tests) |
 | `integrations/codex` | Codex plugin manifest + skill + MCP config | Pre-release adapter (no live CLI) |
 | `integrations/hermes` | Hermes skill + MCP config | Pre-release adapter (no live CLI) |
 | `integrations/generic-mcp` | MCP config example | Server available; config test |

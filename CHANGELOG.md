@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format is based on 
 - `@topic-thread/mcp`: stdio MCP server with 7 read-only tools, newline-delimited JSON-RPC, explicit scope support; 2 tests.
 - Adapter packages: Claude Code (UserPromptSubmit auto-inject hook, skill, MCP wrapper; 2 tests), Codex (`.codex-plugin` manifest, skill, AGENTS snippet, MCP config; 2 tests), Hermes (skill + MCP config; 1 test), generic MCP (config example; 1 test). Non-DSH auto-update is not implemented; no Claude/Codex/Hermes CLI is available for live validation.
 - Generic write path: `ingestTurn` in core, explicit judge bridge (`TOPIC_THREAD_JUDGE_BASE_URL` / `MODEL`), CLI `ingest`, and opt-in MCP `topic_ingest` (`--allow-write`). End-to-end tests use a mock judge endpoint; the MCP server stays read-only by default.
+- Claude Code `Stop` hook: parses the main transcript, skips injected cards, ingests the last real turn, and judges it with the explicit endpoint; idempotent turn claim; synthetic test with a mock judge.
 
 ### Changed
 

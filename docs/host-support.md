@@ -7,7 +7,7 @@ This matrix is deliberately honest: automatic injection/update is only promised 
 | Host | Adapter | Status | Auto inject | Auto update | Tools | Panel |
 |---|---|---|---|---|---|---|
 | DeepSeek Harness (DSH) | `integrations/dsh` | Working pre-release; 29 tests | Yes (`agent/pre-step`) | Yes (`session/event` turn end) | 7 native tools + commands | Sidebar |
-| Claude Code | `integrations/claude-code` | Pre-release adapter; hook/manifest tests pass; **no live Claude CLI** | Yes via `UserPromptSubmit` hook (synthetic test) | **Not implemented** (no Stop hook) | Optional MCP (explicit scope) | CLI/terminal |
+| Claude Code | `integrations/claude-code` | Pre-release adapter; hook/manifest tests pass; **no live Claude CLI** | Yes via `UserPromptSubmit` hook (synthetic test) | Yes via `Stop` hook + explicit judge endpoint (synthetic test) | Optional MCP (explicit scope) | CLI/terminal |
 | Codex | `integrations/codex` | Pre-release adapter; manifest/skill/config tests pass; **no live Codex CLI** | No | No | MCP | CLI/terminal |
 | Hermes | `integrations/hermes` | Pre-release adapter; skill/config tests pass; **no live Hermes CLI** | No | No | MCP | CLI/terminal |
 | Cursor, Cline, Continue, Windsurf, Claude Desktop, OpenCode, Gemini CLI, other MCP clients | `integrations/generic-mcp` | MCP server available; config example; no per-client runtime test | No | No | MCP | CLI/terminal |
@@ -25,7 +25,7 @@ This matrix is deliberately honest: automatic injection/update is only promised 
 ## Important limits before calling an adapter "done"
 
 - **No Claude Code / Codex / Hermes CLI is on PATH in this environment**, so host-level plugin loading and tool calls were not validated live. Manifest/config/hook smoke tests pass.
-- **No automatic post-turn ingestion/update for Claude/Codex/Hermes** in this release. The MCP server is read-only by default; an explicit `--allow-write` enables `topic_ingest`, and the CLI has `ingest`. Both require an explicit judge endpoint (`TOPIC_THREAD_JUDGE_BASE_URL` etc.); DSH's environment-model bridge is not used by non-DSH hosts.
+- **Claude has automatic injection and post-turn update**, but the Stop hook requires an explicit judge endpoint (`TOPIC_THREAD_JUDGE_BASE_URL` / `TOPIC_THREAD_JUDGE_MODEL`); it does not use DSH's environment model. **Codex/Hermes have no automatic post-turn update.** The MCP server is read-only by default; an explicit `--allow-write` enables `topic_ingest`, and the CLI has `ingest`. DSH's environment-model bridge is not used by non-DSH hosts.
 - Claude hook currently routes the current prompt only (no transcript-based short follow-up fallback).
 - Claude optional MCP tools need a scope; the MCP wrapper supports `TOPIC_THREAD_SCOPE` or a per-call `scope`. The auto-inject hook uses `claude:<session_id>`.
 - Codex/Hermes/generic adapters are tool-based only; no auto-injection is claimed.

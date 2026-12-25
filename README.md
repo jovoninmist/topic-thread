@@ -2,7 +2,7 @@
 
 Local-first topic memory for long AI coding sessions: split a conversation into topic threads, a graph of events/facts/decisions with evidence, and route a question to 1–2 topic cards that an agent can inject into its context.
 
-> **Status: pre-release.** Phase 0–3 are in place: shared core/protocol, a Node CLI and stdio MCP server, and Claude Code / Codex / Hermes / generic-MCP adapter directories. DSH is the only fully automatic adapter. Claude has a tested synthetic auto-inject hook but no auto-update; Codex/Hermes/generic are tool-based. No host CLI (Claude/Codex/Hermes) was available for live end-to-end validation. See [docs/host-support.md](docs/host-support.md). Nothing here is published to npm or plugin marketplaces yet.
+> **Status: pre-release.** Phase 0–3 are in place: shared core/protocol, a Node CLI and stdio MCP server, and Claude Code / Codex / Hermes / generic-MCP adapters. DSH is fully automatic. Claude has synthetic-tested `UserPromptSubmit` auto-inject and `Stop` auto-update hooks (auto-update needs an explicit judge endpoint); Codex/Hermes/generic are tool-based. No host CLI (Claude/Codex/Hermes) was available for live end-to-end validation. See [docs/host-support.md](docs/host-support.md). Nothing here is published to npm or plugin marketplaces yet.
 
 ## Why
 
@@ -19,7 +19,7 @@ Long sessions usually lose earlier decisions, dates, and evidence. Topic Thread 
 | Host | Adapter directory | Status |
 |---|---|---|
 | DeepSeek Harness (DSH) | [`integrations/dsh`](integrations/dsh) | **Available (pre-release)** — native hooks, tools, commands, panel |
-| Claude Code | [`integrations/claude-code`](integrations/claude-code) | Pre-release — `UserPromptSubmit` auto-inject hook, skill, optional MCP; **no auto-update**; no live CLI validation |
+| Claude Code | [`integrations/claude-code`](integrations/claude-code) | Pre-release — `UserPromptSubmit` auto-inject + `Stop` auto-update (explicit judge endpoint; synthetic tests), skill, optional MCP; no live CLI validation |
 | Codex | [`integrations/codex`](integrations/codex) | Pre-release — plugin manifest, skill, AGENTS snippet, MCP config; tool-based only; no live CLI validation |
 | Hermes | [`integrations/hermes`](integrations/hermes) | Pre-release — skill + MCP config; tool-based only; no live CLI validation |
 | Cursor / Cline / Continue / Windsurf / Claude Desktop / OpenCode / Gemini CLI | [`integrations/generic-mcp`](integrations/generic-mcp) | MCP server + config example; tool-based only; no live per-client validation |
@@ -63,7 +63,7 @@ node packages/mcp/bin/topic-thread-mcp.js --help
 
 Current fully automatic adapter: follow [`integrations/dsh/README.md`](integrations/dsh/README.md). That package is a working DSH bundle and depends on the workspace `@topic-thread/core`. Adapter directories: `integrations/claude-code`, `codex`, `hermes`, `generic-mcp`.
 
-The CLI has a write command `topic-thread ingest --scope ... --turn ... --user ... --assistant ...`; the MCP server exposes the same write path as `topic_ingest` only when started with `--allow-write`. The judge endpoint for these generic write paths must be explicit (`TOPIC_THREAD_JUDGE_BASE_URL` / `TOPIC_THREAD_JUDGE_MODEL`, or `OPENAI_BASE_URL`); DSH still defaults to its environment model. Tests: 29 DSH + 3 protocol + 5 CLI + 3 MCP + 2 Claude + 2 Codex + 1 Hermes + 1 generic = **46 passing**.
+The CLI has a write command `topic-thread ingest --scope ... --turn ... --user ... --assistant ...`; the MCP server exposes the same write path as `topic_ingest` only when started with `--allow-write`. The judge endpoint for these generic write paths must be explicit (`TOPIC_THREAD_JUDGE_BASE_URL` / `TOPIC_THREAD_JUDGE_MODEL`, or `OPENAI_BASE_URL`); DSH still defaults to its environment model. Tests: 29 DSH + 3 protocol + 5 CLI + 3 MCP + 3 Claude + 2 Codex + 1 Hermes + 1 generic = **47 passing**.
 
 The original Python/CLI/MCP implementation is preserved under [`legacy/python`](legacy/python) for provenance and behavioral reference. It is not the runtime for the current adapters.
 
