@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "topic-thread": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/topic-thread/packages/mcp/bin/topic-thread-mcp.js",
+        "--db",
+        "/ABSOLUTE/PATH/TO/graph.db",
+        "--scope",
+        "dsh:YOUR_SESSION_ID"
+      ]
+    }
+  }
+}

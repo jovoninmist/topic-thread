@@ -1,6 +1,6 @@
 # MCP
 
-> Status: the Node stdio MCP server is planned for Phase 2. The upstream Python MCP server is present in `legacy/python/src/topicthreads/mcp_server.py` for reference. Do not treat this table as a shipped tool list yet.
+> Status: **available pre-release** in `packages/mcp` (`@topic-thread/mcp`, 7 read-only tools). The upstream Python MCP server is also preserved in `legacy/python/src/topicthreads/mcp_server.py` for reference.
 
 ## Transport
 
@@ -25,7 +25,7 @@ All read-only tools must be safe to call repeatedly and must not call a model.
 
 ## Write tools (opt-in)
 
-Hosts without automatic hooks need a way to ingest a turn. Planned tools (disabled by default, enabled explicitly):
+These write tools are **not included** in the pre-release MCP server yet; they are planned for Phase 3. Hosts without automatic hooks need a way to ingest a turn. Planned tools (disabled by default, enabled explicitly):
 
 - `topic_ingest` — store a real user/assistant turn (idempotent by source id + scope + turn).
 - `topic_end_turn` — run the judge for a completed turn and merge the graph.
@@ -39,13 +39,13 @@ The host adapter must supply the model bridge/judge configuration. Without a con
   "mcpServers": {
     "topic-thread": {
       "command": "node",
-      "args": ["/absolute/path/to/packages/mcp/bin/topic-thread-mcp.js", "--db", "/absolute/path/to/graph.db"]
+      "args": ["/absolute/path/to/topic-thread/packages/mcp/bin/topic-thread-mcp.js", "--db", "/absolute/path/to/graph.db"]
     }
   }
 }
 ```
 
-The exact binary path and package name will be finalized in Phase 2. Example host snippets (Claude Code, Codex, Hermes, generic clients) will live under `integrations/*` and are not yet installable.
+In a published install the bin is `topic-thread-mcp`. Example host snippets (Claude Code, Codex, Hermes, generic clients) live under `integrations/*`; those adapter installers are still Phase 3. The server is newline-delimited JSON-RPC over stdio.
 
 ## Security
 

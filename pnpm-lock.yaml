@@ -14,8 +14,26 @@ importers:
         specifier: workspace:*
         version: link:../../packages/core
 
+  packages/cli:
+    dependencies:
+      '@topic-thread/core':
+        specifier: workspace:*
+        version: link:../core
+      '@topic-thread/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+
   packages/core:
     dependencies:
+      '@topic-thread/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+
+  packages/mcp:
+    dependencies:
+      '@topic-thread/core':
+        specifier: workspace:*
+        version: link:../core
       '@topic-thread/protocol':
         specifier: workspace:*
         version: link:../protocol

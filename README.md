@@ -2,7 +2,7 @@
 
 Local-first topic memory for long AI coding sessions: split a conversation into topic threads, a graph of events/facts/decisions with evidence, and route a question to 1–2 topic cards that an agent can inject into its context.
 
-> **Status: pre-release.** Phase 1 is in place: the shared core and protocol are extracted into `packages/core` and `packages/protocol`, and the DSH native bundle under [`integrations/dsh`](integrations/dsh) uses them. The DSH adapter is the only working adapter today. Claude Code, Codex, Hermes, and generic MCP adapters are planned; see [docs/host-support.md](docs/host-support.md). Nothing here is published to npm or plugin marketplaces yet.
+> **Status: pre-release.** Phase 0–2 are in place: shared core/protocol, a Node CLI and a stdio MCP server. The DSH native bundle under [`integrations/dsh`](integrations/dsh) is the only working host adapter today; Claude Code, Codex, Hermes, and generic MCP host adapters are planned (Phase 3). See [docs/host-support.md](docs/host-support.md). Nothing here is published to npm or plugin marketplaces yet.
 
 ## Why
 
@@ -33,7 +33,7 @@ topic-thread/
 ├── README.md / LICENSE / CONTRIBUTING.md / SECURITY.md / CHANGELOG.md / ROADMAP.md
 ├── .github/                    CI, release, issue and PR templates
 ├── docs/                       architecture, data model, host support, privacy, ADRs
-├── packages/                   shared core + protocol (pre-release); CLI + MCP server (Phase 2)
+├── packages/                   shared core + protocol + CLI + MCP server (pre-release)
 ├── integrations/
 │   ├── dsh/                    current native DSH bundle (package: dsh-topic-threads)
 │   ├── claude-code/            planned adapter
@@ -57,9 +57,11 @@ Requirements: Node >= 24 and pnpm 11.
 pnpm install
 pnpm -r test
 pnpm --filter dsh-topic-threads test
+node packages/cli/bin/topic-thread.js --help
+node packages/mcp/bin/topic-thread-mcp.js --help
 ```
 
-Current implemented adapter: follow [`integrations/dsh/README.md`](integrations/dsh/README.md). That package is already a working DSH bundle and depends on the workspace `@topic-thread/core`: 29 DSH adapter tests plus 3 protocol tests pass.
+Current implemented adapter: follow [`integrations/dsh/README.md`](integrations/dsh/README.md). That package is already a working DSH bundle and depends on the workspace `@topic-thread/core`. Tests: 29 DSH adapter + 3 protocol + 3 CLI + 2 MCP = **37 passing**.
 
 The original Python/CLI/MCP implementation is preserved under [`legacy/python`](legacy/python) for provenance and behavioral reference. It is not the runtime for the current adapters.
 

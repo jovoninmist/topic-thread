@@ -1,6 +1,6 @@
 # Architecture
 
-> Current state: Phase 1 — shared `packages/core` and `packages/protocol` are extracted; the DSH adapter depends on them and its 29 tests pass. CLI/MCP (Phase 2) and other adapters (Phase 3) are planned.
+> Current state: Phase 2 — shared `packages/core`, `packages/protocol`, Node CLI and stdio MCP server are available. The DSH adapter depends on the shared core; 37 tests pass. Claude Code / Codex / Hermes / generic MCP host adapters are planned (Phase 3).
 
 ## Goals
 
@@ -27,7 +27,7 @@ Topic Thread gives coding agents durable, local, evidence-backed memory of a lon
 │ Contract         packages/protocol (available)           │
 │   node/edge/card/scope types · JSON Schema · migrations  │
 └──────────────────────────────────────────────────────────┘
-        CLI (Phase 2)      MCP server (Phase 2)
+        CLI (available)   MCP server (available)
 ```
 
 ## Host lifecycle
@@ -63,8 +63,8 @@ Hosts without a pre-prompt hook only get MCP tools: the agent calls `topic_route
 |---|---|---|
 | `packages/protocol` | Schema and shared types; no host code | Available pre-release |
 | `packages/core` | Graph store, routing, extraction, judge, transcript, settings | Available pre-release; used by DSH |
-| `packages/cli` | `topic-thread` CLI for humans/agents without MCP | Planned Phase 2 |
-| `packages/mcp` | stdio MCP server | Planned Phase 2 |
+| `packages/cli` | `topic-thread` CLI for humans/agents without MCP | Available pre-release |
+| `packages/mcp` | stdio MCP server (7 read-only tools) | Available pre-release |
 | `integrations/dsh` | DSH native bundle: hooks, tools, commands, panel | Available pre-release |
 | `integrations/claude-code` | Claude Code plugin (hooks/skill/MCP) | Planned Phase 3 |
 | `integrations/codex` | Codex skill/AGENTS/MCP (plugin if supported) | Planned Phase 3 |

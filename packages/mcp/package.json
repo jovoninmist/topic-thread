@@ -1,0 +1,25 @@
+{
+  "name": "@topic-thread/mcp",
+  "version": "0.1.0",
+  "description": "stdio Model Context Protocol server for Topic Thread read-only topic tools.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "topic-thread-mcp": "./bin/topic-thread-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@topic-thread/core": "workspace:*",
+    "@topic-thread/protocol": "workspace:*"
+  }
+}

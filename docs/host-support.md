@@ -13,7 +13,8 @@ This matrix is deliberately honest: automatic injection/update is only promised 
 ## What already exists
 
 - **DSH**: native bundle with a sidebar panel, seven read-only tools, `/topic*` commands, automatic pre-step injection and background judge. The package is `dsh-topic-threads` under `integrations/dsh`; current tests: 29. It uses the extracted `@topic-thread/core` and `@topic-thread/protocol`.
-- **Node shared core/protocol**: available pre-release in `packages/core` and `packages/protocol`; 3 protocol tests. CLI/MCP are planned for Phase 2.
+- **Node shared core/protocol/CLI/MCP**: available pre-release in `packages/`; 3 protocol + 3 CLI + 2 MCP tests. The stdio MCP server exposes the seven read-only tools; a generic MCP client can use it now (pass an explicit scope when the database has several).
+- **Host adapters**: Claude Code, Codex, Hermes and generic-MCP adapter directories are still planned (Phase 3). Do not install those placeholders yet.
 - **Upstream Python source**: `legacy/python` contains the original `topic-threads` v0.3.0 MCP server, CLI, hook examples for DSH/Claude and skills. It is a reference for parity, not the runtime for the Node core.
 
 ## Planned adapter mechanisms

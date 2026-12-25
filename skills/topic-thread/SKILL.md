@@ -30,4 +30,4 @@ Turn a long session into a local topic graph and inject only the relevant topic 
 
 ## Status note
 
-This skill becomes directly usable once the Node CLI/MCP server lands (Phase 2) and an adapter (Phase 3) is installed. The `integrations/dsh` bundle works today with its own native tools.
+The Node CLI and stdio MCP server are available (Phase 2); host-specific adapters are still Phase 3. The `integrations/dsh` bundle works today with its own native tools.

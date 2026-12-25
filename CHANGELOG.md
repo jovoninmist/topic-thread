@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format is based on 
 - Moved the existing DSH native bundle into `integrations/dsh/`; package name remains `dsh-topic-threads`.
 - Host adapter directories and support matrix (Claude Code, Codex, Hermes, generic MCP) — planned, not yet implemented.
 - Shared `@topic-thread/core` (store, routing, extraction, judge, transcript, settings, LLM bridge) and `@topic-thread/protocol` (constants + JSON Schema) under `packages/`; DSH now imports the core through a workspace dependency. 3 protocol tests added.
+- `@topic-thread/cli`: `topic-thread route/search/timeline/get/neighbors/evidence/stats/scopes/import/doctor` over the shared SQLite graph; 3 tests.
+- `@topic-thread/mcp`: stdio MCP server with 7 read-only tools, newline-delimited JSON-RPC, explicit scope support; 2 tests.
 
 ### Changed
 

@@ -4,8 +4,8 @@
 
 - **Phase 0 — repository skeleton** (done): monorepo root, DSH move, legacy Python import, GitHub files and CI.
 - **Phase 1 — shared core + protocol** (done): `@topic-thread/core` and `@topic-thread/protocol` extracted; DSH uses the core; 29 DSH + 3 protocol tests pass.
-- **Phase 2 — CLI + MCP** (next): Node `topic-thread` CLI and stdio MCP server.
-- **Phase 3 — host adapters**: Claude Code, Codex, Hermes, generic MCP.
+- **Phase 2 — CLI + MCP** (done): Node `topic-thread` CLI and stdio MCP server (7 read-only tools); 3 CLI + 2 MCP tests.
+- **Phase 3 — host adapters** (next): Claude Code, Codex, Hermes, generic MCP.
 - **Phase 4 — release**: npm, GitHub Release, plugin marketplaces and docs site.
 
 ## Host support targets
