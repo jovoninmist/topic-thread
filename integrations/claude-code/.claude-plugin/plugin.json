@@ -1,0 +1,11 @@
+{
+  "name": "topic-thread",
+  "version": "0.1.0",
+  "description": "Inject relevant local topic cards from a Topic Thread graph into a Claude Code session.",
+  "author": {
+    "name": "jovon"
+  },
+  "license": "MIT",
+  "keywords": ["topic-memory", "long-context", "mcp", "hooks", "knowledge-graph"],
+  "skills": ["./skills/topic-thread"]
+}

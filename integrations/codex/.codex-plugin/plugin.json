@@ -1,0 +1,22 @@
+{
+  "name": "topic-thread",
+  "version": "0.1.0",
+  "description": "Local Topic Thread memory: topic cards and evidence from a local graph via MCP.",
+  "author": {
+    "name": "jovon"
+  },
+  "license": "MIT",
+  "keywords": ["topic-memory", "long-context", "mcp", "knowledge-graph"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Topic Thread",
+    "shortDescription": "Local long-session topic memory and evidence.",
+    "longDescription": "Use the local Topic Thread MCP tools to recall earlier decisions, facts and evidence. Tool-based on Codex; automatic prompt injection is not claimed.",
+    "developerName": "jovon",
+    "category": "Productivity",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "What did we decide earlier in this session?"
+    ]
+  }
+}

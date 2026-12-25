@@ -1,0 +1,13 @@
+# Merge into ~/.hermes/config.yaml (under the top-level mcp_servers mapping).
+mcp_servers:
+  topic-thread:
+    command: node
+    args:
+      - "/ABSOLUTE/PATH/TO/topic-thread/packages/mcp/bin/topic-thread-mcp.js"
+      - "--db"
+      - "/ABSOLUTE/PATH/TO/graph.db"
+      # Optional: bind to one scope.
+      # - "--scope"
+      # - "hermes:YOUR_SESSION_ID"
+    enabled: true
+    timeout: 120

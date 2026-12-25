@@ -1,0 +1,11 @@
+# Merge this block into ~/.codex/config.toml.
+# Replace the absolute paths with your checkout and database.
+[mcp_servers.topic-thread]
+command = "node"
+args = [
+  "/ABSOLUTE/PATH/TO/topic-thread/packages/mcp/bin/topic-thread-mcp.js",
+  "--db",
+  "/ABSOLUTE/PATH/TO/graph.db"
+]
+# Optional: bind this server to one scope.
+# args = ["/ABSOLUTE/PATH/TO/topic-thread/packages/mcp/bin/topic-thread-mcp.js", "--db", "/ABSOLUTE/PATH/TO/graph.db", "--scope", "codex:YOUR_SESSION_ID"]

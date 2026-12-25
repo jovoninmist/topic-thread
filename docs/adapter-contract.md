@@ -34,4 +34,5 @@ An adapter must not:
 ## Current status
 
 - DSH implements the contract natively in `integrations/dsh`.
-- Claude Code / Codex / Hermes / generic MCP adapters are planned for Phase 3; their directories are placeholders until implemented.
+- Claude Code has a pre-release auto-inject hook (synthetic test), skill and optional MCP; no auto-update.
+- Codex/Hermes have pre-release skill + MCP configs; generic MCP has a config example. None is live-validated against its host CLI yet.

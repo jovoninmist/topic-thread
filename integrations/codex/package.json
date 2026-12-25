@@ -1,0 +1,11 @@
+{
+  "name": "@topic-thread/codex-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codex plugin/skill and MCP configuration for Topic Thread.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

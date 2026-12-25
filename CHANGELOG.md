@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format is based on 
 - Shared `@topic-thread/core` (store, routing, extraction, judge, transcript, settings, LLM bridge) and `@topic-thread/protocol` (constants + JSON Schema) under `packages/`; DSH now imports the core through a workspace dependency. 3 protocol tests added.
 - `@topic-thread/cli`: `topic-thread route/search/timeline/get/neighbors/evidence/stats/scopes/import/doctor` over the shared SQLite graph; 3 tests.
 - `@topic-thread/mcp`: stdio MCP server with 7 read-only tools, newline-delimited JSON-RPC, explicit scope support; 2 tests.
+- Adapter packages: Claude Code (UserPromptSubmit auto-inject hook, skill, MCP wrapper; 2 tests), Codex (`.codex-plugin` manifest, skill, AGENTS snippet, MCP config; 2 tests), Hermes (skill + MCP config; 1 test), generic MCP (config example; 1 test). Non-DSH auto-update is not implemented; no Claude/Codex/Hermes CLI is available for live validation.
 
 ### Changed
 

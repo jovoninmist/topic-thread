@@ -8,11 +8,29 @@ importers:
 
   .: {}
 
+  integrations/claude-code:
+    dependencies:
+      '@topic-thread/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@topic-thread/mcp':
+        specifier: workspace:*
+        version: link:../../packages/mcp
+      '@topic-thread/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+
+  integrations/codex: {}
+
   integrations/dsh:
     dependencies:
       '@topic-thread/core':
         specifier: workspace:*
         version: link:../../packages/core
+
+  integrations/generic-mcp: {}
+
+  integrations/hermes: {}
 
   packages/cli:
     dependencies:

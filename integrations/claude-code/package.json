@@ -1,0 +1,16 @@
+{
+  "name": "@topic-thread/claude-code-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code adapter for Topic Thread: auto-inject hook, skill and optional MCP tools.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@topic-thread/core": "workspace:*",
+    "@topic-thread/mcp": "workspace:*",
+    "@topic-thread/protocol": "workspace:*"
+  }
+}

@@ -2,7 +2,7 @@
 
 Local-first topic memory for long AI coding sessions: split a conversation into topic threads, a graph of events/facts/decisions with evidence, and route a question to 1–2 topic cards that an agent can inject into its context.
 
-> **Status: pre-release.** Phase 0–2 are in place: shared core/protocol, a Node CLI and a stdio MCP server. The DSH native bundle under [`integrations/dsh`](integrations/dsh) is the only working host adapter today; Claude Code, Codex, Hermes, and generic MCP host adapters are planned (Phase 3). See [docs/host-support.md](docs/host-support.md). Nothing here is published to npm or plugin marketplaces yet.
+> **Status: pre-release.** Phase 0–3 are in place: shared core/protocol, a Node CLI and stdio MCP server, and Claude Code / Codex / Hermes / generic-MCP adapter directories. DSH is the only fully automatic adapter. Claude has a tested synthetic auto-inject hook but no auto-update; Codex/Hermes/generic are tool-based. No host CLI (Claude/Codex/Hermes) was available for live end-to-end validation. See [docs/host-support.md](docs/host-support.md). Nothing here is published to npm or plugin marketplaces yet.
 
 ## Why
 
@@ -19,10 +19,10 @@ Long sessions usually lose earlier decisions, dates, and evidence. Topic Thread 
 | Host | Adapter directory | Status |
 |---|---|---|
 | DeepSeek Harness (DSH) | [`integrations/dsh`](integrations/dsh) | **Available (pre-release)** — native hooks, tools, commands, panel |
-| Claude Code | `integrations/claude-code` | Planned (Phase 3) — hooks + skill + MCP |
-| Codex | `integrations/codex` | Planned (Phase 3) — skill/AGENTS + MCP |
-| Hermes | `integrations/hermes` | Planned (Phase 3) — plugin/hooks + skill + MCP |
-| Cursor / Cline / Continue / Windsurf / Claude Desktop / OpenCode / Gemini CLI | `integrations/generic-mcp` | Planned (Phase 3) — MCP tools and skill snippets |
+| Claude Code | [`integrations/claude-code`](integrations/claude-code) | Pre-release — `UserPromptSubmit` auto-inject hook, skill, optional MCP; **no auto-update**; no live CLI validation |
+| Codex | [`integrations/codex`](integrations/codex) | Pre-release — plugin manifest, skill, AGENTS snippet, MCP config; tool-based only; no live CLI validation |
+| Hermes | [`integrations/hermes`](integrations/hermes) | Pre-release — skill + MCP config; tool-based only; no live CLI validation |
+| Cursor / Cline / Continue / Windsurf / Claude Desktop / OpenCode / Gemini CLI | [`integrations/generic-mcp`](integrations/generic-mcp) | MCP server + config example; tool-based only; no live per-client validation |
 
 Auto-injection and auto-update depend on the host's extension points. Tool-based access does not imply automatic injection. See [docs/host-support.md](docs/host-support.md) for the honest matrix.
 
@@ -61,7 +61,7 @@ node packages/cli/bin/topic-thread.js --help
 node packages/mcp/bin/topic-thread-mcp.js --help
 ```
 
-Current implemented adapter: follow [`integrations/dsh/README.md`](integrations/dsh/README.md). That package is already a working DSH bundle and depends on the workspace `@topic-thread/core`. Tests: 29 DSH adapter + 3 protocol + 3 CLI + 2 MCP = **37 passing**.
+Current fully automatic adapter: follow [`integrations/dsh/README.md`](integrations/dsh/README.md). That package is a working DSH bundle and depends on the workspace `@topic-thread/core`. Adapter directories: `integrations/claude-code`, `codex`, `hermes`, `generic-mcp`. Tests: 29 DSH + 3 protocol + 3 CLI + 2 MCP + 2 Claude + 2 Codex + 1 Hermes + 1 generic = **43 passing**.
 
 The original Python/CLI/MCP implementation is preserved under [`legacy/python`](legacy/python) for provenance and behavioral reference. It is not the runtime for the current adapters.
 

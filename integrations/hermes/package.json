@@ -1,0 +1,11 @@
+{
+  "name": "@topic-thread/hermes-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hermes skill and MCP configuration for Topic Thread.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

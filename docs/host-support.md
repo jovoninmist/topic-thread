@@ -1,59 +1,43 @@
 # Host support
 
-This matrix is deliberately honest: automatic injection/update is only promised where the host exposes a usable pre-prompt and turn-end hook. Tool access via MCP is available wherever the host can start a stdio MCP server, but that is not automatic injection.
+This matrix is deliberately honest: automatic injection/update is only promised where the host exposes a usable prompt/turn-end hook and the adapter has been tested. Tool access via MCP is available wherever the host can start a stdio MCP server, but that is not automatic injection.
 
-| Host | Adapter | Status | Automatic inject | Automatic update | Tools | Panel |
+## Current matrix (pre-release)
+
+| Host | Adapter | Status | Auto inject | Auto update | Tools | Panel |
 |---|---|---|---|---|---|---|
-| DeepSeek Harness (DSH) | `integrations/dsh` | **Pre-release, working** | Yes (`agent/pre-step`) | Yes (`session/event` turn end) | 7 native tools + commands | Yes (sidebar) |
-| Claude Code | `integrations/claude-code` | Planned (Phase 3) | Yes when plugin hooks are enabled (`UserPromptSubmit`) | Yes via `Stop` hook | MCP | CLI/terminal |
-| Codex | `integrations/codex` | Planned (Phase 3) | To confirm against the installed Codex plugin/hook API | Via MCP write tool or plugin hook | MCP | CLI/terminal |
-| Hermes | `integrations/hermes` | Planned (Phase 3) | To confirm against Hermes plugin/hook API | To confirm | MCP | CLI/terminal |
-| Cursor, Cline, Continue, Windsurf, Claude Desktop, OpenCode, Gemini CLI, other MCP clients | `integrations/generic-mcp` | Planned (Phase 3) | No | Via explicit MCP write tool | MCP | CLI/terminal |
+| DeepSeek Harness (DSH) | `integrations/dsh` | Working pre-release; 29 tests | Yes (`agent/pre-step`) | Yes (`session/event` turn end) | 7 native tools + commands | Sidebar |
+| Claude Code | `integrations/claude-code` | Pre-release adapter; hook/manifest tests pass; **no live Claude CLI** | Yes via `UserPromptSubmit` hook (synthetic test) | **Not implemented** (no Stop hook) | Optional MCP (explicit scope) | CLI/terminal |
+| Codex | `integrations/codex` | Pre-release adapter; manifest/skill/config tests pass; **no live Codex CLI** | No | No | MCP | CLI/terminal |
+| Hermes | `integrations/hermes` | Pre-release adapter; skill/config tests pass; **no live Hermes CLI** | No | No | MCP | CLI/terminal |
+| Cursor, Cline, Continue, Windsurf, Claude Desktop, OpenCode, Gemini CLI, other MCP clients | `integrations/generic-mcp` | MCP server available; config example; no per-client runtime test | No | No | MCP | CLI/terminal |
 
-## What already exists
+## What exists
 
-- **DSH**: native bundle with a sidebar panel, seven read-only tools, `/topic*` commands, automatic pre-step injection and background judge. The package is `dsh-topic-threads` under `integrations/dsh`; current tests: 29. It uses the extracted `@topic-thread/core` and `@topic-thread/protocol`.
-- **Node shared core/protocol/CLI/MCP**: available pre-release in `packages/`; 3 protocol + 3 CLI + 2 MCP tests. The stdio MCP server exposes the seven read-only tools; a generic MCP client can use it now (pass an explicit scope when the database has several).
-- **Host adapters**: Claude Code, Codex, Hermes and generic-MCP adapter directories are still planned (Phase 3). Do not install those placeholders yet.
-- **Upstream Python source**: `legacy/python` contains the original `topic-threads` v0.3.0 MCP server, CLI, hook examples for DSH/Claude and skills. It is a reference for parity, not the runtime for the Node core.
+- **DSH**: native bundle with sidebar panel, seven read-only tools, `/topic*` commands, automatic pre-step injection and background judge. It uses `@topic-thread/core` and `@topic-thread/protocol`.
+- **Shared packages**: `@topic-thread/protocol`, `@topic-thread/core`, `@topic-thread/cli` (route/search/timeline/get/neighbors/evidence/stats/scopes/import/doctor) and `@topic-thread/mcp` (stdio, 7 read-only tools).
+- **Claude Code adapter**: `.claude-plugin/plugin.json`, `hooks/hooks.json` + `UserPromptSubmit` hook (scope `claude:<session_id>`), skill, and optional `.mcp.json` wrapper. The hook reads `TOPIC_THREAD_DB_PATH` (default `~/.topic-thread/graph.db`).
+- **Codex adapter**: `.codex-plugin/plugin.json` (matching the installed Codex plugin manifest shape), skill, `AGENTS.md` snippet, and `mcp-config.toml.example`.
+- **Hermes adapter**: skill and `mcp-config.yaml.example` (`mcp_servers.topic-thread`).
+- **generic MCP**: `mcp-config.example.json` for stdio clients.
+- **Upstream Python source**: `legacy/python` contains the original MCP server, CLI, hook examples/skills for reference. It is not the runtime for the Node core.
 
-## Planned adapter mechanisms
+## Important limits before calling an adapter "done"
 
-### Claude Code
-
-A Claude Code plugin under `integrations/claude-code`:
-
-- plugin metadata and install/uninstall notes;
-- hooks for pre-prompt injection and end-of-turn update;
-- a skill so the model knows when to use topic tools;
-- MCP config for the shared tools;
-- a smoke test/fixture.
-
-Exact manifest/hook fields must be verified against the current Claude Code version before claiming automatic support.
-
-### Codex
-
-- A portable skill (`skills/topic-thread`) and a concise `AGENTS.md` snippet.
-- MCP server config.
-- If the installed Codex version supports plugins/hooks with a prompt hook, add a plugin manifest and enable auto-injection; otherwise the adapter is tool-based only. Do not document auto-injection until tested.
-
-### Hermes
-
-- A Hermes plugin/hook integration if the current plugin API supports it.
-- The portable skill + MCP config as the fallback.
-- Verify against the installed Hermes version; no untested claim.
-
-### Generic MCP
-
-Config snippets for stdio MCP clients. The server is read-only by default; a write/ingest tool must be explicitly enabled. No auto-injection is possible for hosts without a prompt hook.
+- **No Claude Code / Codex / Hermes CLI is on PATH in this environment**, so host-level plugin loading and tool calls were not validated live. Manifest/config/hook smoke tests pass.
+- **No automatic post-turn ingestion/update for Claude/Codex/Hermes** in this release. The MCP server is read-only. A graph must already exist for the chosen scope (from DSH, import, or a future ingest command).
+- Claude hook currently routes the current prompt only (no transcript-based short follow-up fallback).
+- Claude optional MCP tools need a scope; the MCP wrapper supports `TOPIC_THREAD_SCOPE` or a per-call `scope`. The auto-inject hook uses `claude:<session_id>`.
+- Codex/Hermes/generic adapters are tool-based only; no auto-injection is claimed.
+- Not published; no marketplace submission.
 
 ## Testing an adapter
 
 Every adapter needs:
 
-1. a synthetic fixture that exercises pre/update/tool paths that the host supports;
+1. a synthetic fixture that exercises the pre/update/tool paths it claims;
 2. a documented install and uninstall step;
-3. a host-version note;
+3. a host-version note and a live-host validation result;
 4. no private session data in fixtures or logs;
 5. an honest row here.
 

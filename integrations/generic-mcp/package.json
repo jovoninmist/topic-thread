@@ -1,0 +1,11 @@
+{
+  "name": "@topic-thread/generic-mcp-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generic stdio MCP configuration snippets for Topic Thread.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
