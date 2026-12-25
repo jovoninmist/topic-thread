@@ -1,0 +1,5 @@
+# Topic threads: one Host row. The id is the profile entry id and the
+# settings namespace for this plugin; keep it stable across upgrades.
+- insert:
+    - id: topic-threads
+      name: dsh-topic-threads

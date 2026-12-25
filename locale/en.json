@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Topic threads",
+    "description": "Remembers long-running conversation topics in a local graph, injects relevant topic cards before each turn, and adds browse, search, and recall tools. Includes a sidebar panel and per-conversation backfill and import commands.",
+    "detail": "docs/DETAIL.md"
+  }
+}
