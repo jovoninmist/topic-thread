@@ -168,21 +168,23 @@ node scripts/live_smoke.mjs   # 可选：需要本地 OpenAI 兼容端点
 
 ## 文件结构
 
+本包位于 monorepo 的 `integrations/dsh/`；共享 core 在同仓库 `packages/core/`，协议常量/Schema 在 `packages/protocol/`。`@topic-thread/core` 是 workspace 依赖，DSH 插件通过它使用共享存储/路由/抽取/判官逻辑。
+
 ```
-dsh-topic-threads/
+integrations/dsh/             （包名仍为 dsh-topic-threads）
 ├── index.js              Host 入口：runtime + tools + commands + API
 ├── client.js             浏览器入口：侧边栏、节点图、时间线、搜索、设置
 ├── cordis.patch.yml      bundle patch（行 id: topic-threads）
-├── package.json          dsh.bundle / dsh.client / exports / files
-├── lib/
-│   ├── core/             score、store、route、extract、judge、transcript、llm、settings、util
-│   └── host/             runtime、tools、commands、api
+├── package.json          dsh.bundle / dsh.client / exports / files / @topic-thread/core
+├── lib/host/             runtime、tools、commands、api、version
 ├── locale/               插件显示元数据（en/zh）
 ├── docs/                 DETAIL / preview 图
 ├── icon.svg
-├── test/                 29 个 node:test 测试
+├── test/                 29 个 node:test 测试（覆盖 packages/core）
 └── scripts/live_smoke.mjs
 ```
+
+共享包：`packages/core`（`@topic-thread/core`）与 `packages/protocol`（`@topic-thread/protocol`）。
 
 ## License
 

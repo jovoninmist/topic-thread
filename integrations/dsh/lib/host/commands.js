@@ -3,8 +3,8 @@
  * and reset. Commands do not enter model history; they are the manual control
  * surface when the user does not want to use the panel.
  */
-import { buildContextForStore } from '../core/route.js';
-import { expandHome } from '../core/util.js';
+import { buildContextForStore } from '@topic-thread/core/route.js';
+import { expandHome } from '@topic-thread/core/util.js';
 
 function tokenize(input) {
   const out = [];

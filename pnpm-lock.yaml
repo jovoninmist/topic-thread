@@ -8,4 +8,16 @@ importers:
 
   .: {}
 
-  integrations/dsh: {}
+  integrations/dsh:
+    dependencies:
+      '@topic-thread/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+
+  packages/core:
+    dependencies:
+      '@topic-thread/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+
+  packages/protocol: {}

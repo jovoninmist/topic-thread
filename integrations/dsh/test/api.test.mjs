@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { Store } from '../lib/core/store.js';
-import { Settings } from '../lib/core/settings.js';
+import { Store } from '@topic-thread/core/store.js';
+import { Settings } from '@topic-thread/core/settings.js';
 import { createApiHandler } from '../lib/host/api.js';
 import { DEMO_GRAPH, tempDb } from './helpers.mjs';
 

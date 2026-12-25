@@ -6,17 +6,17 @@
  */
 import { randomUUID } from 'node:crypto';
 import { join, resolve } from 'node:path';
-import { Store } from '../core/store.js';
-import { Settings } from '../core/settings.js';
-import { buildContextForStore } from '../core/route.js';
-import { buildGraph } from '../core/extract.js';
-import { applyJudgeResult, buildJudgePrompt, parseJudgeResult } from '../core/judge.js';
-import { transcriptFromDerived } from '../core/transcript.js';
-import { completeWithSettings, resolveDshRoute } from '../core/llm.js';
-import { PLUGIN_VERSION } from '../core/version.js';
+import { Store } from '@topic-thread/core/store.js';
+import { Settings } from '@topic-thread/core/settings.js';
+import { buildContextForStore } from '@topic-thread/core/route.js';
+import { buildGraph } from '@topic-thread/core/extract.js';
+import { applyJudgeResult, buildJudgePrompt, parseJudgeResult } from '@topic-thread/core/judge.js';
+import { transcriptFromDerived } from '@topic-thread/core/transcript.js';
+import { completeWithSettings, resolveDshRoute } from '@topic-thread/core/llm.js';
+import { PLUGIN_VERSION } from './version.js';
 import {
   PRE_FOOTER, PRE_HEADER, clip, dshHome, eventTm, expandHome, isFollowUpText, isGenericLabelText, isSubagentSession, nowTm, textOfContent,
-} from '../core/util.js';
+} from '@topic-thread/core/util.js';
 
 function followUpQuery(store, scope, currentText) {
   const msgs = store.loadMessages(scope);

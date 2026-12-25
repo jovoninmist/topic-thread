@@ -1,0 +1,20 @@
+{
+  "name": "@topic-thread/core",
+  "version": "0.1.0",
+  "description": "Host-neutral Topic Thread core: graph store, routing, extraction, judge, transcript and settings.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    "./*": "./*"
+  },
+  "files": [
+    "*.js",
+    "README.md"
+  ],
+  "dependencies": {
+    "@topic-thread/protocol": "workspace:*"
+  }
+}

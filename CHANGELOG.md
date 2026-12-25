@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format is based on 
 - Imported upstream `topic-threads` v0.3.0 source into `legacy/python/` with its MIT notice.
 - Moved the existing DSH native bundle into `integrations/dsh/`; package name remains `dsh-topic-threads`.
 - Host adapter directories and support matrix (Claude Code, Codex, Hermes, generic MCP) — planned, not yet implemented.
+- Shared `@topic-thread/core` (store, routing, extraction, judge, transcript, settings, LLM bridge) and `@topic-thread/protocol` (constants + JSON Schema) under `packages/`; DSH now imports the core through a workspace dependency. 3 protocol tests added.
 
 ### Changed
 

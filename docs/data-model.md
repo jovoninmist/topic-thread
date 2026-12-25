@@ -57,4 +57,4 @@ Evidence points to raw messages. Node fields are best-effort redacted; raw messa
 
 ## Schema ownership
 
-Until Phase 1 lands, the schema lives in `integrations/dsh/lib/core/store.js`. Phase 1 moves it to `packages/core` and publishes the contract in `packages/protocol`. No adapter may add its own node/edge tables.
+The schema and SQLite implementation now live in `packages/core/store.js`. `packages/protocol` owns the node/edge/type/scope constants and the JSON Schema in `packages/protocol/schema/topic.schema.json`. No adapter may add its own node/edge tables.

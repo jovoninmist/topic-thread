@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Store } from '../lib/core/store.js';
-import { applyJudgeResult, buildJudgePrompt, parseJudgeResult } from '../lib/core/judge.js';
+import { Store } from '@topic-thread/core/store.js';
+import { applyJudgeResult, buildJudgePrompt, parseJudgeResult } from '@topic-thread/core/judge.js';
 import { tempDb } from './helpers.mjs';
 
 test('judge: parses noisy JSON and rejects unusable output', () => {

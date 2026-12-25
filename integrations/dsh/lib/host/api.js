@@ -3,7 +3,7 @@
  * slot; this module only serves JSON for graph, timeline, search, evidence,
  * settings, and a small judge connectivity test.
  */
-import { DEFAULT_SETTINGS } from '../core/settings.js';
+import { DEFAULT_SETTINGS } from '@topic-thread/core/settings.js';
 
 class HttpError extends Error {
   constructor(status, message) {

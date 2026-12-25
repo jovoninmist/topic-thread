@@ -40,5 +40,4 @@ jobs:
         run: pnpm -r --if-present check
 
       - name: Verify the DSH bundle packs
-        working-directory: integrations/dsh
-        run: npm pack --dry-run
+        run: pnpm --filter dsh-topic-threads pack --pack-destination "$RUNNER_TEMP"

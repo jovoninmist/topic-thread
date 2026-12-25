@@ -1,6 +1,6 @@
 # Architecture
 
-> Current state: Phase 0 monorepo skeleton. The DSH adapter works; the shared core/protocol extraction is Phase 1. Other adapters are planned.
+> Current state: Phase 1 — shared `packages/core` and `packages/protocol` are extracted; the DSH adapter depends on them and its 29 tests pass. CLI/MCP (Phase 2) and other adapters (Phase 3) are planned.
 
 ## Goals
 
@@ -20,11 +20,11 @@ Topic Thread gives coding agents durable, local, evidence-backed memory of a lon
 │                  hermes, generic-mcp                     │
 │   host lifecycle · hooks · tools · skill · config        │
 ├──────────────────────────────────────────────────────────┤
-│ Shared core      packages/core (Phase 1)                 │
+│ Shared core      packages/core (available pre-release)   │
 │   store · route · extract · judge · transcript           │
 │   settings · LLM bridge                                  │
 ├──────────────────────────────────────────────────────────┤
-│ Contract         packages/protocol (Phase 1)             │
+│ Contract         packages/protocol (available)           │
 │   node/edge/card/scope types · JSON Schema · migrations  │
 └──────────────────────────────────────────────────────────┘
         CLI (Phase 2)      MCP server (Phase 2)
@@ -61,8 +61,8 @@ Hosts without a pre-prompt hook only get MCP tools: the agent calls `topic_route
 
 | Package / dir | Purpose | Status |
 |---|---|---|
-| `packages/protocol` | Schema and shared types; no host code | Planned Phase 1 |
-| `packages/core` | Graph store, routing, extraction, judge, transcript, settings | Planned Phase 1 (extracted from DSH `lib/core`) |
+| `packages/protocol` | Schema and shared types; no host code | Available pre-release |
+| `packages/core` | Graph store, routing, extraction, judge, transcript, settings | Available pre-release; used by DSH |
 | `packages/cli` | `topic-thread` CLI for humans/agents without MCP | Planned Phase 2 |
 | `packages/mcp` | stdio MCP server | Planned Phase 2 |
 | `integrations/dsh` | DSH native bundle: hooks, tools, commands, panel | Available pre-release |

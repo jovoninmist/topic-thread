@@ -3,7 +3,7 @@
  * needs no imports from shipped Harness packages; the tool service does the
  * registration and output validation.
  */
-import { buildContextForStore } from '../core/route.js';
+import { buildContextForStore } from '@topic-thread/core/route.js';
 
 function jsonText(value) {
   try { return JSON.stringify(value, null, 2); } catch { return String(value); }

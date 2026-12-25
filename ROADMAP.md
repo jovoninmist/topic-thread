@@ -2,9 +2,9 @@
 
 ## Status
 
-- **Phase 0 — repository skeleton** (current): monorepo root, DSH move, legacy Python import, GitHub files and CI.
-- **Phase 1 — shared core + protocol**: extract `@topic-thread/core` and `@topic-thread/protocol`; DSH uses the core.
-- **Phase 2 — CLI + MCP**: Node `topic-thread` CLI and stdio MCP server.
+- **Phase 0 — repository skeleton** (done): monorepo root, DSH move, legacy Python import, GitHub files and CI.
+- **Phase 1 — shared core + protocol** (done): `@topic-thread/core` and `@topic-thread/protocol` extracted; DSH uses the core; 29 DSH + 3 protocol tests pass.
+- **Phase 2 — CLI + MCP** (next): Node `topic-thread` CLI and stdio MCP server.
 - **Phase 3 — host adapters**: Claude Code, Codex, Hermes, generic MCP.
 - **Phase 4 — release**: npm, GitHub Release, plugin marketplaces and docs site.
 

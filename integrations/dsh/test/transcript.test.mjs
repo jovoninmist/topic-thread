@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { transcriptFromDerived, transcriptFromSessionEvents } from '../lib/core/transcript.js';
+import { transcriptFromDerived, transcriptFromSessionEvents } from '@topic-thread/core/transcript.js';
 
 function user(seq, time, text, id, kind = 'user') {
   return { type: 'user/message', seq, time, data: { content: [{ type: 'text', text }], source: { kind }, id } };

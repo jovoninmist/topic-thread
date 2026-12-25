@@ -18,7 +18,7 @@
 
 ## Core package release order
 
-Once Phase 1–2 land, publish shared packages (`@topic-thread/core`, `@topic-thread/protocol`, `@topic-thread/cli`, `@topic-thread/mcp`) before the DSH bundle, then update adapter dependency ranges. Do not publish a DSH tarball that requires an unpublished core.
+The core/protocol are extracted (Phase 1). Publish shared packages (`@topic-thread/protocol`, `@topic-thread/core`; then `@topic-thread/cli`, `@topic-thread/mcp` when Phase 2 lands) before the DSH bundle, then update adapter dependency ranges. Do not publish a DSH tarball that requires an unpublished core. The DSH package currently declares `@topic-thread/core` as `workspace:*`; use `pnpm pack`/release flow and publish core first.
 
 ## Marketplace listing
 

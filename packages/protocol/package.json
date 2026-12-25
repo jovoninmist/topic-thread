@@ -1,0 +1,23 @@
+{
+  "name": "@topic-thread/protocol",
+  "version": "0.1.0",
+  "description": "Shared Topic Thread protocol: node/edge/card constants and JSON Schema.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./schema/*": "./schema/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "schema",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

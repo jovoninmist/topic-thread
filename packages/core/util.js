@@ -4,13 +4,11 @@
  */
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { CARD_HEADER, CARD_FOOTER, TYPE_CN, TYPE_PREFIX } from '@topic-thread/protocol';
 
-export const PRE_HEADER = '【历史话题卡｜自动检索，可能不相关，可忽略】';
-export const PRE_FOOTER = '【/历史话题卡】';
-
-export const TYPE_CN = { event: '事件', fact: '事实', decision: '决定', topic: '话题' };
-
-export const TYPE_PREFIX = { topic: 'T', event: 'E', fact: 'F', decision: 'D' };
+export const PRE_HEADER = CARD_HEADER;
+export const PRE_FOOTER = CARD_FOOTER;
+export { TYPE_CN, TYPE_PREFIX };
 
 export function nowTm(ms = Date.now()) {
   const n = Number(ms);

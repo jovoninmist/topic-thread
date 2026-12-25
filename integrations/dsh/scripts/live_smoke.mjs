@@ -1,7 +1,7 @@
-import { completeLocal } from '../lib/core/llm.js';
-import { DEFAULT_SETTINGS } from '../lib/core/settings.js';
-import { buildJudgePrompt, parseJudgeResult } from '../lib/core/judge.js';
-import { buildGraph } from '../lib/core/extract.js';
+import { completeLocal } from '@topic-thread/core/llm.js';
+import { DEFAULT_SETTINGS } from '@topic-thread/core/settings.js';
+import { buildJudgePrompt, parseJudgeResult } from '@topic-thread/core/judge.js';
+import { buildGraph } from '@topic-thread/core/extract.js';
 
 const settings = {
   ...DEFAULT_SETTINGS,

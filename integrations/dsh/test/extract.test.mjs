@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGraph, renderChunk } from '../lib/core/extract.js';
+import { buildGraph, renderChunk } from '@topic-thread/core/extract.js';
 
 const messages = [
   { role: 'human', text: '先支持 USDC 收款', tm: '12-10 10:00' },

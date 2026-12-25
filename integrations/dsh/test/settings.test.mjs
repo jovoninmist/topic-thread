@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Store } from '../lib/core/store.js';
-import { DEFAULT_SETTINGS, Settings, applySettingsPatch, resolveSettings } from '../lib/core/settings.js';
+import { Store } from '@topic-thread/core/store.js';
+import { DEFAULT_SETTINGS, Settings, applySettingsPatch, resolveSettings } from '@topic-thread/core/settings.js';
 import { tempDb } from './helpers.mjs';
 
 test('settings: defaults, validation, and persistence', () => {

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Store } from '../lib/core/store.js';
-import { buildContext, buildContextForStore, routeTopics } from '../lib/core/route.js';
-import { detectDate, eventTm, normalizeTime } from '../lib/core/util.js';
+import { Store } from '@topic-thread/core/store.js';
+import { buildContext, buildContextForStore, routeTopics } from '@topic-thread/core/route.js';
+import { detectDate, eventTm, normalizeTime } from '@topic-thread/core/util.js';
 import { DEMO_GRAPH, tempDb } from './helpers.mjs';
 
 test('date detection: real dates only, not numeric ranges', () => {

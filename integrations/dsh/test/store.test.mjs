@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { Store } from '../lib/core/store.js';
+import { Store } from '@topic-thread/core/store.js';
 import { DEMO_GRAPH, tempDb } from './helpers.mjs';
 
 test('store: import, load, stats, search, timeline, neighbors, evidence', () => {
