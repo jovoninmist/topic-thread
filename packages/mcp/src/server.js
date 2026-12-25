@@ -3,6 +3,8 @@ import { createInterface } from 'node:readline';
 import { Store } from '@topic-thread/core/store.js';
 import { Settings } from '@topic-thread/core/settings.js';
 import { buildContextForStore } from '@topic-thread/core/route.js';
+import { ingestTurn } from '@topic-thread/core/ingest.js';
+import { judgeProviderFromEnv } from '@topic-thread/core/judge-provider.js';
 
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const DEFAULT_PROTOCOL_VERSION = '2024-11-05';
@@ -113,6 +115,27 @@ const TOOLS = [
   },
 ];
 
+
+const WRITE_TOOLS = [
+  {
+    name: 'topic_ingest',
+    description: 'Store one completed user/assistant turn in a scope and run the configured judge. Write tool: disabled unless the server is started with --allow-write. Requires TOPIC_THREAD_JUDGE_BASE_URL (or OPENAI_BASE_URL) and a model.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        scope: scopeProp,
+        user_text: { type: 'string', description: 'The real user message for this turn.' },
+        assistant_text: { type: 'string', description: 'The final assistant answer for this turn.' },
+        turn: { type: 'integer', description: 'Turn number within the session (non-negative).' },
+        session_id: { type: 'string', description: 'Optional stable session id for judge idempotency; defaults to scope.' },
+      },
+      required: ['user_text', 'assistant_text', 'turn'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false },
+  },
+];
+
 function jsonText(value) {
   try { return JSON.stringify(value, null, 2); } catch { return String(value); }
 }
@@ -133,7 +156,7 @@ function clampInt(value, fallback, min, max) {
 }
 
 /** Execute one read-only tool. Throws for validation/scope errors. */
-export function callTool(store, name, args = {}, { defaultScope = '', version = VERSION } = {}) {
+export async function callTool(store, name, args = {}, { defaultScope = '', version = VERSION, allowWrite = false } = {}) {
   const a = args && typeof args === 'object' ? args : {};
   switch (name) {
     case 'topic_route': {
@@ -183,6 +206,26 @@ export function callTool(store, name, args = {}, { defaultScope = '', version = 
         return jsonText(store.stats());
       }
     }
+    case 'topic_ingest': {
+      if (!allowWrite) throw new Error('write tools are disabled; start the MCP server with --allow-write');
+      const userText = String(a.user_text ?? '').trim();
+      const assistantText = String(a.assistant_text ?? '').trim();
+      const turn = Number(a.turn);
+      if (!userText || !assistantText) throw new Error('user_text and assistant_text are required');
+      if (!Number.isInteger(turn) || turn < 0) throw new Error('turn must be a non-negative integer');
+      const scope = resolveScope(store, a, defaultScope);
+      const provider = judgeProviderFromEnv(store);
+      const result = await ingestTurn(store, {
+        scope,
+        sessionId: typeof a.session_id === 'string' && a.session_id.trim() ? a.session_id.trim() : scope,
+        turn,
+        users: [{ text: userText }],
+        assistant: { text: assistantText },
+        complete: provider.complete,
+        model: provider.model,
+      });
+      return jsonText(result);
+    }
     default:
       throw new Error(`unknown tool: ${name}`);
   }
@@ -197,7 +240,7 @@ function rpcError(id, code, message) {
 }
 
 /** Build a JSON-RPC handler around a Store. Useful for tests and embedding. */
-export function createRpcHandler(store, { defaultScope = '', version = VERSION } = {}) {
+export function createRpcHandler(store, { defaultScope = '', version = VERSION, allowWrite = false } = {}) {
   return async function handleMessage(message) {
     if (!message || typeof message !== 'object' || message.jsonrpc !== '2.0' || typeof message.method !== 'string') {
       return rpcError(message?.id, -32600, 'Invalid Request');
@@ -219,11 +262,11 @@ export function createRpcHandler(store, { defaultScope = '', version = VERSION }
       case 'ping':
         return ok(id, {});
       case 'tools/list':
-        return ok(id, { tools: TOOLS });
+        return ok(id, { tools: allowWrite ? [...TOOLS, ...WRITE_TOOLS] : TOOLS });
       case 'tools/call': {
         if (!params || typeof params.name !== 'string') return rpcError(id, -32602, 'tools/call requires params.name');
         try {
-          const text = await callTool(store, params.name, params.arguments ?? {}, { defaultScope, version });
+          const text = await callTool(store, params.name, params.arguments ?? {}, { defaultScope, version, allowWrite });
           return ok(id, { content: [{ type: 'text', text }], isError: false });
         } catch (error) {
           return ok(id, { content: [{ type: 'text', text: `Error: ${String(error?.message ?? error)}` }], isError: true });
@@ -242,12 +285,12 @@ export function createRpcHandler(store, { defaultScope = '', version = VERSION }
   };
 }
 
-export { TOOLS };
+export { TOOLS, WRITE_TOOLS };
 
 /** Serve newline-delimited JSON-RPC over stdio until stdin closes. */
-export async function serveStdio({ dbPath, defaultScope = '', input = process.stdin, output = process.stdout, debug = () => {} } = {}) {
+export async function serveStdio({ dbPath, defaultScope = '', input = process.stdin, output = process.stdout, debug = () => {}, allowWrite = false } = {}) {
   const store = new Store(dbPath);
-  const handle = createRpcHandler(store, { defaultScope });
+  const handle = createRpcHandler(store, { defaultScope, allowWrite });
   const write = (value) => output.write(JSON.stringify(value) + '\n');
   const rl = createInterface({ input, crlfDelay: Infinity });
   try {

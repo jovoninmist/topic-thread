@@ -15,7 +15,7 @@ This matrix is deliberately honest: automatic injection/update is only promised 
 ## What exists
 
 - **DSH**: native bundle with sidebar panel, seven read-only tools, `/topic*` commands, automatic pre-step injection and background judge. It uses `@topic-thread/core` and `@topic-thread/protocol`.
-- **Shared packages**: `@topic-thread/protocol`, `@topic-thread/core`, `@topic-thread/cli` (route/search/timeline/get/neighbors/evidence/stats/scopes/import/doctor) and `@topic-thread/mcp` (stdio, 7 read-only tools).
+- **Shared packages**: `@topic-thread/protocol`, `@topic-thread/core` (includes `ingestTurn` + explicit judge bridge), `@topic-thread/cli` (route/search/timeline/get/neighbors/evidence/stats/scopes/import/ingest/doctor) and `@topic-thread/mcp` (stdio, 7 read-only tools, optional `topic_ingest` with `--allow-write`).
 - **Claude Code adapter**: `.claude-plugin/plugin.json`, `hooks/hooks.json` + `UserPromptSubmit` hook (scope `claude:<session_id>`), skill, and optional `.mcp.json` wrapper. The hook reads `TOPIC_THREAD_DB_PATH` (default `~/.topic-thread/graph.db`).
 - **Codex adapter**: `.codex-plugin/plugin.json` (matching the installed Codex plugin manifest shape), skill, `AGENTS.md` snippet, and `mcp-config.toml.example`.
 - **Hermes adapter**: skill and `mcp-config.yaml.example` (`mcp_servers.topic-thread`).
@@ -25,7 +25,7 @@ This matrix is deliberately honest: automatic injection/update is only promised 
 ## Important limits before calling an adapter "done"
 
 - **No Claude Code / Codex / Hermes CLI is on PATH in this environment**, so host-level plugin loading and tool calls were not validated live. Manifest/config/hook smoke tests pass.
-- **No automatic post-turn ingestion/update for Claude/Codex/Hermes** in this release. The MCP server is read-only. A graph must already exist for the chosen scope (from DSH, import, or a future ingest command).
+- **No automatic post-turn ingestion/update for Claude/Codex/Hermes** in this release. The MCP server is read-only by default; an explicit `--allow-write` enables `topic_ingest`, and the CLI has `ingest`. Both require an explicit judge endpoint (`TOPIC_THREAD_JUDGE_BASE_URL` etc.); DSH's environment-model bridge is not used by non-DSH hosts.
 - Claude hook currently routes the current prompt only (no transcript-based short follow-up fallback).
 - Claude optional MCP tools need a scope; the MCP wrapper supports `TOPIC_THREAD_SCOPE` or a per-call `scope`. The auto-inject hook uses `claude:<session_id>`.
 - Codex/Hermes/generic adapters are tool-based only; no auto-injection is claimed.

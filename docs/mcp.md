@@ -1,6 +1,6 @@
 # MCP
 
-> Status: **available pre-release** in `packages/mcp` (`@topic-thread/mcp`, 7 read-only tools). The upstream Python MCP server is also preserved in `legacy/python/src/topicthreads/mcp_server.py` for reference.
+> Status: **available pre-release** in `packages/mcp` (`@topic-thread/mcp`, 7 read-only tools; optional write tool with `--allow-write`). The upstream Python MCP server is also preserved in `legacy/python/src/topicthreads/mcp_server.py` for reference.
 
 ## Transport
 
@@ -25,12 +25,13 @@ All read-only tools must be safe to call repeatedly and must not call a model.
 
 ## Write tools (opt-in)
 
-These write tools are **not included** in the pre-release MCP server yet; they are planned for Phase 3. Hosts without automatic hooks need a way to ingest a turn. Planned tools (disabled by default, enabled explicitly):
+The pre-release MCP server includes one write tool, `topic_ingest`, only when started with `--allow-write`:
 
-- `topic_ingest` — store a real user/assistant turn (idempotent by source id + scope + turn).
-- `topic_end_turn` — run the judge for a completed turn and merge the graph.
+- `topic_ingest(scope?, user_text, assistant_text, turn, session_id?)` — store a real user/assistant turn and run the judge; returns the merge result. It is one step (ingest + judge) rather than separate `topic_ingest`/`topic_end_turn`.
 
-The host adapter must supply the model bridge/judge configuration. Without a configured provider, `topic_end_turn` skips and records the reason; it never fabricates a topic.
+The generic judge bridge requires an explicit endpoint: `TOPIC_THREAD_JUDGE_BASE_URL` (or `TOPIC_THREADS_JUDGE_BASE_URL` / `OPENAI_BASE_URL`) and `TOPIC_THREAD_JUDGE_MODEL`. It does **not** silently default to localhost, and it does not use DSH's environment model. Without a configured endpoint the write tool returns an error; it never fabricates a topic. DSH's own adapter continues to use `judgeMode: dsh`.
+
+A planned `topic_end_turn` (judge a turn ingested separately) is not included yet. The read-only default remains seven tools; clients that want writes must opt in.
 
 ## Config sketch (generic client)
 

@@ -63,8 +63,8 @@ Hosts without a pre-prompt hook only get MCP tools: the agent calls `topic_route
 |---|---|---|
 | `packages/protocol` | Schema and shared types; no host code | Available pre-release |
 | `packages/core` | Graph store, routing, extraction, judge, transcript, settings | Available pre-release; used by DSH |
-| `packages/cli` | `topic-thread` CLI for humans/agents without MCP | Available pre-release |
-| `packages/mcp` | stdio MCP server (7 read-only tools) | Available pre-release |
+| `packages/cli` | `topic-thread` CLI for humans/agents without MCP (including explicit `ingest`) | Available pre-release |
+| `packages/mcp` | stdio MCP server (7 read-only tools; `topic_ingest` with `--allow-write`) | Available pre-release |
 | `integrations/dsh` | DSH native bundle: hooks, tools, commands, panel | Available pre-release |
 | `integrations/claude-code` | Claude Code plugin: auto-inject hook + skill + optional MCP | Pre-release adapter (synthetic hook test) |
 | `integrations/codex` | Codex plugin manifest + skill + MCP config | Pre-release adapter (no live CLI) |

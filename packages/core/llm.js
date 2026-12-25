@@ -1,9 +1,9 @@
 /**
  * Model access for the judge/extraction calls.
  *
- * local: an OpenAI-compatible endpoint, defaulting to the machine's local Qwen
- *        at 127.0.0.1:8080. No credential is sent unless the user explicitly
- *        sets TOPIC_THREADS_JUDGE_API_KEY.
+ * local: an explicitly configured OpenAI-compatible endpoint. No credential is
+ *        sent unless the user explicitly sets TOPIC_THREADS_JUDGE_API_KEY or
+ *        TOPIC_THREAD_JUDGE_API_KEY.
  * dsh:   the Harness LLM service (the current session route, or the harness
  *        default model). No separate API key is needed.
  */
@@ -26,7 +26,7 @@ export function resolveDshRoute({ session = null, agent = null, defaultModel = n
 
 function authHeaders() {
   const headers = { 'Content-Type': 'application/json' };
-  const key = process.env.TOPIC_THREADS_JUDGE_API_KEY;
+  const key = process.env.TOPIC_THREADS_JUDGE_API_KEY || process.env.TOPIC_THREAD_JUDGE_API_KEY;
   if (key) headers.Authorization = `Bearer ${key}`;
   return headers;
 }

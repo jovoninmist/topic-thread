@@ -61,7 +61,9 @@ node packages/cli/bin/topic-thread.js --help
 node packages/mcp/bin/topic-thread-mcp.js --help
 ```
 
-Current fully automatic adapter: follow [`integrations/dsh/README.md`](integrations/dsh/README.md). That package is a working DSH bundle and depends on the workspace `@topic-thread/core`. Adapter directories: `integrations/claude-code`, `codex`, `hermes`, `generic-mcp`. Tests: 29 DSH + 3 protocol + 3 CLI + 2 MCP + 2 Claude + 2 Codex + 1 Hermes + 1 generic = **43 passing**.
+Current fully automatic adapter: follow [`integrations/dsh/README.md`](integrations/dsh/README.md). That package is a working DSH bundle and depends on the workspace `@topic-thread/core`. Adapter directories: `integrations/claude-code`, `codex`, `hermes`, `generic-mcp`.
+
+The CLI has a write command `topic-thread ingest --scope ... --turn ... --user ... --assistant ...`; the MCP server exposes the same write path as `topic_ingest` only when started with `--allow-write`. The judge endpoint for these generic write paths must be explicit (`TOPIC_THREAD_JUDGE_BASE_URL` / `TOPIC_THREAD_JUDGE_MODEL`, or `OPENAI_BASE_URL`); DSH still defaults to its environment model. Tests: 29 DSH + 3 protocol + 5 CLI + 3 MCP + 2 Claude + 2 Codex + 1 Hermes + 1 generic = **46 passing**.
 
 The original Python/CLI/MCP implementation is preserved under [`legacy/python`](legacy/python) for provenance and behavioral reference. It is not the runtime for the current adapters.
 

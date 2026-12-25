@@ -11,6 +11,9 @@ Host-neutral graph logic extracted from the DSH native bundle.
 - `transcript.js` — real turns from a session event stream
 - `settings.js` — defaults, validation, persistence
 - `llm.js` — host/environment judge bridge and optional local endpoint
+- `ingest.js` — generic one-turn ingest + judge helper
+- `judge-provider.js` — explicit OpenAI-compatible judge bridge for CLI/MCP write paths
+- `paths.js` — shared default database path
 - `util.js` — formatting, redaction, dates, shared constants
 
 Import with a subpath, for example:

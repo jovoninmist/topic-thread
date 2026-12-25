@@ -7,7 +7,7 @@ import { serveStdio } from '../src/server.js';
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const USAGE = `topic-thread-mcp — stdio MCP server (read-only)
 
-Usage: topic-thread-mcp [--db <path>] [--scope <scope>]
+Usage: topic-thread-mcp [--db <path>] [--scope <scope>] [--allow-write]
 
 The server speaks newline-delimited JSON-RPC over stdin/stdout.
 Do not print logs to stdout; send diagnostics to stderr.
@@ -20,6 +20,7 @@ try {
     options: {
       db: { type: 'string' },
       scope: { type: 'string' },
+      'allow-write': { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
       version: { type: 'boolean', default: false },
     },
@@ -43,6 +44,7 @@ try {
   process.exitCode = await serveStdio({
     dbPath: values.db || defaultDbPath(),
     defaultScope: values.scope || '',
+    allowWrite: Boolean(values['allow-write']),
     debug: (message) => process.stderr.write(`topic-thread-mcp: ${message}\n`),
   });
 } catch (error) {

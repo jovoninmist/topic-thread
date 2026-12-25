@@ -36,3 +36,4 @@ An adapter must not:
 - DSH implements the contract natively in `integrations/dsh`.
 - Claude Code has a pre-release auto-inject hook (synthetic test), skill and optional MCP; no auto-update.
 - Codex/Hermes have pre-release skill + MCP configs; generic MCP has a config example. None is live-validated against its host CLI yet.
+- A generic opt-in write path is available: CLI `ingest` and MCP `topic_ingest` (`--allow-write`) with an explicit judge endpoint. It is not yet wired to a Claude Stop hook or a host's environment model.

@@ -4,6 +4,8 @@ import { Store } from '@topic-thread/core/store.js';
 import { Settings } from '@topic-thread/core/settings.js';
 import { buildContextForStore } from '@topic-thread/core/route.js';
 import { defaultDbPath } from '@topic-thread/core/paths.js';
+import { ingestTurn } from '@topic-thread/core/ingest.js';
+import { judgeProviderFromEnv } from '@topic-thread/core/judge-provider.js';
 
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 
@@ -19,6 +21,7 @@ Usage:
   topic-thread stats [--scope S]
   topic-thread scopes
   topic-thread import <graph.json> --scope <scope> [--replace]
+  topic-thread ingest --scope S --turn N --user TEXT --assistant TEXT
   topic-thread doctor [--scope S]
 
 Global options:
@@ -28,6 +31,8 @@ Global options:
   --help, --version
 
 Read-only commands never call a model. "import" writes a graph JSON into a scope.
+"ingest" stores one user/assistant turn and calls the judge endpoint configured
+by TOPIC_THREAD_JUDGE_BASE_URL / TOPIC_THREAD_JUDGE_MODEL (or OPENAI_BASE_URL).
 `;
 
 function out(value) {
@@ -71,6 +76,9 @@ export async function main(argv = process.argv.slice(2)) {
       date: { type: 'string' },
       start: { type: 'string' },
       end: { type: 'string' },
+      user: { type: 'string' },
+      assistant: { type: 'string' },
+      turn: { type: 'string' },
       json: { type: 'boolean', default: false },
       replace: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
@@ -150,6 +158,25 @@ export async function main(argv = process.argv.slice(2)) {
           settings: new Settings(store).get(),
           selected: scope ? store.stats(scope) : null,
         });
+        break;
+      }
+      case 'ingest': {
+        const scope = nonEmpty(values.scope, '--scope');
+        const userText = nonEmpty(values.user, '--user');
+        const assistantText = nonEmpty(values.assistant, '--assistant');
+        const turn = Number(values.turn);
+        if (!Number.isInteger(turn) || turn < 0) throw new Error('--turn must be a non-negative integer');
+        const provider = judgeProviderFromEnv(store);
+        const result = await ingestTurn(store, {
+          scope,
+          sessionId: scope,
+          turn,
+          users: [{ text: userText }],
+          assistant: { text: assistantText },
+          complete: provider.complete,
+          model: provider.model,
+        });
+        out(result);
         break;
       }
       case 'import': {

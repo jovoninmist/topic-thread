@@ -8,6 +8,8 @@ stdio Model Context Protocol server for Topic Thread.
 node packages/mcp/bin/topic-thread-mcp.js --db ~/.topic-thread/graph.db [--scope dsh:<sessionId>]
 ```
 
+Optional write tool: start with `--allow-write` to expose `topic_ingest(user_text, assistant_text, turn, scope?)`. It calls the judge endpoint configured by `TOPIC_THREAD_JUDGE_BASE_URL` / `TOPIC_THREAD_JUDGE_MODEL` (or `OPENAI_BASE_URL`); with no endpoint it returns an error. The default stays read-only.
+
 The server reads newline-delimited JSON-RPC on stdin and writes responses on stdout. Diagnostics go to stderr. Default DB: `$TOPIC_THREAD_DB_PATH` then `$TOPIC_THREAD_DB` then `~/.topic-thread/graph.db`.
 
 ## MCP client config sketch
