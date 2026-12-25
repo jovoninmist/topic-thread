@@ -11,7 +11,7 @@ node --test test/*.test.mjs
 node --check index.js && node --check client.js
 ```
 
-29 tests pass. Coverage includes:
+29 tests pass. A `npm pack` tarball (27 files, 55.5 kB) installed and imported cleanly in a temp directory, with no private session/path hits. Coverage includes:
 
 - store: graph import/load, messages, evidence, scope labels, old topic-threads schema migration, empty-graph protection, idempotent message insert, timestamp repair
 - route: topic/date routing, children and cross-topic relations, raw-message fallback
