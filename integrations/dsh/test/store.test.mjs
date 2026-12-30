@@ -44,15 +44,25 @@ test('store: epoch-zero fallback timestamps are repaired from created_at on reop
   const tmp = tempDb();
   const store = new Store(tmp.file);
   const createdAt = 1798180424000;
+  const pad = value => String(value).padStart(2, '0');
+  const stamp = ms => {
+    const d = new Date(ms);
+    return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
+  // The broken value is formatted from epoch 0 in the runner's own timezone
+  // (01-01 08:00 in Asia/Shanghai, 01-01 00:00 in UTC); derive it instead of
+  // hard-coding one zone.
+  const epochTm = stamp(0);
   try {
-    store.appendMessages('s', [{ role: 'human', text: '继续', tm: '01-01 08:00', created_at: createdAt }]);
+    store.appendMessages('s', [{ role: 'human', text: '继续', tm: epochTm, created_at: createdAt }]);
   } finally {
     store.close();
   }
   const reopened = new Store(tmp.file);
   try {
     const msg = reopened.loadMessages('s')[0];
-    assert.notEqual(msg.tm, '01-01 08:00');
+    assert.notEqual(msg.tm, epochTm);
+    assert.equal(msg.tm, stamp(createdAt));
     assert.match(msg.tm, /^\d{2}-\d{2} \d{2}:\d{2}$/);
   } finally {
     reopened.close();
@@ -155,6 +165,29 @@ test('store: empty graph protection and replaceScope', () => {
     assert.equal(store.labelOf('s'), '新会话');
     store.deleteScope('s', 'sid');
     assert.equal(store.loadGraph('s').nodes.length, 0);
+  } finally {
+    store.close();
+    tmp.cleanup();
+  }
+});
+
+test('store: lastJudgeError clears after a later successful judge', () => {
+  const tmp = tempDb();
+  const store = new Store(tmp.file);
+  try {
+    store.claimTurn('sid', 1);
+    store.finishTurn('sid', 1, 'failed', 'DSH LLM returned empty text', 'm');
+    assert.equal(store.lastJudgeError('dsh:sid')?.turn, 1);
+    assert.match(store.lastJudgeError('dsh:sid')?.error ?? '', /empty text/);
+
+    store.claimTurn('sid', 2);
+    store.finishTurn('sid', 2, 'done', null, 'm');
+    assert.equal(store.lastJudgeError('dsh:sid'), null);
+
+    store.claimTurn('sid', 3);
+    store.finishTurn('sid', 3, 'failed', 'boom', 'm');
+    assert.equal(store.lastJudgeError('dsh:sid')?.turn, 3);
+    assert.equal(store.lastJudgeError('dsh:sid')?.error, 'boom');
   } finally {
     store.close();
     tmp.cleanup();

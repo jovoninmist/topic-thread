@@ -550,8 +550,14 @@ export class Store {
   lastJudgeError(scope) {
     const sessionId = String(scope ?? '').startsWith('dsh:') ? String(scope).slice(4) : null;
     if (!sessionId) return null;
-    const row = this.db.prepare("SELECT turn, status, error, finished_at FROM judged_turns WHERE session_id = ? AND status = 'failed' ORDER BY finished_at DESC LIMIT 1").get(sessionId);
-    return row ? { turn: row.turn, status: row.status, error: row.error ?? '', finished_at: row.finished_at } : null;
+    // Only surface a failure while it is the latest finished judge state; a
+    // later successful turn should clear the stale red banner.
+    const row = this.db.prepare(
+      "SELECT turn, status, error, finished_at FROM judged_turns WHERE session_id = ? AND status IN ('done', 'failed', 'skipped') ORDER BY finished_at DESC, turn DESC LIMIT 1"
+    ).get(sessionId);
+    return row && row.status === 'failed'
+      ? { turn: row.turn, status: row.status, error: row.error ?? '', finished_at: row.finished_at }
+      : null;
   }
 
   getBackfillStatus(scope) {
