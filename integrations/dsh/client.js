@@ -203,6 +203,10 @@ window.__ModuleLoader__.load({
       collidePadding: 42,
       collideIterations: 2,
       velocityDecay: 0.55,
+      // Per-node speed cap. Repulsion and the topic-spring accumulate O(degree)
+      // forces on hubs; without a cap a large star cluster can accelerate to
+      // 1e20 coordinates in a few ticks and the fitView then renders nothing.
+      maxSpeed: 120,
       alphaDecay: 0.03,
       alphaMin: 0.002,
       clusterStrength: 0.08,
@@ -660,6 +664,15 @@ window.__ModuleLoader__.load({
         n.vy += -n.y * cfg.centerStrength * alpha;
         n.vx *= cfg.velocityDecay;
         n.vy *= cfg.velocityDecay;
+        // A star cluster accumulates one spring per child on its topic anchor;
+        // without a speed cap a 138-node cluster throws the anchor ~4,000 px
+        // on the first tick and the layout never recovers before it cools.
+        const maxSpeed = cfg.maxSpeed ?? GRAPH_FORCE.maxSpeed;
+        const speed = Math.hypot(n.vx, n.vy);
+        if (speed > maxSpeed) {
+          n.vx *= maxSpeed / speed;
+          n.vy *= maxSpeed / speed;
+        }
         n.x += n.vx;
         n.y += n.vy;
       }

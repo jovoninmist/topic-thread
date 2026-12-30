@@ -216,6 +216,53 @@ test('client: a large two-cluster graph has to settle before it is accepted', ()
   }
 });
 
+test('client: a 182-node three-cluster graph with a dominant cluster still settles', () => {
+  // Mirrors the "阿呆工作复盘" scope: topics with 137 / 37 / 5 children. On the
+  // old forces the 137-link topic anchor reached an initial speed of ~4000
+  // px/tick, the layout blew up to 1e20 and the canvas went blank.
+  const topics = ['T1', 'T2', 'T3'];
+  const counts = [137, 37, 5];
+  const nodes = [];
+  const edges = [];
+  let index = 0;
+  for (let c = 0; c < topics.length; c++) {
+    for (let i = 0; i < counts[c]; i++) {
+      const id = `N${index}`;
+      nodes.push({ id, type: index % 2 ? 'decision' : 'fact', label: `节点 ${index}` });
+      edges.push({ s: id, t: topics[c], rel: '属于' });
+      index += 1;
+    }
+  }
+  for (const topic of topics) nodes.push({ id: topic, type: 'topic', label: topic });
+
+  const { createForceGraph, prepareForceGraph, GRAPH_FORCE } = mod.__test;
+  assert.ok(GRAPH_FORCE.maxSpeed > 0);
+  const sim = createForceGraph(nodes, edges);
+  assert.deepEqual(sim.clusters.map(c => c.members.length).sort((a, b) => b - a), [138, 38, 6]);
+  assert.equal(prepareForceGraph(sim), true);
+  assert.ok(sim.alpha <= GRAPH_FORCE.alphaMin);
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const n of sim.nodes) {
+    assert.ok(Number.isFinite(n.x) && Number.isFinite(n.y));
+    minX = Math.min(minX, n.x);
+    maxX = Math.max(maxX, n.x);
+    minY = Math.min(minY, n.y);
+    maxY = Math.max(maxY, n.y);
+  }
+  assert.ok(Math.max(maxX - minX, maxY - minY) < 50000, 'settled layout must not explode');
+  for (let i = 0; i < sim.nodes.length; i++) {
+    for (let j = i + 1; j < sim.nodes.length; j++) {
+      const a = sim.nodes[i];
+      const b = sim.nodes[j];
+      assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= a.r + b.r, `three-cluster nodes overlap: ${a.id} / ${b.id}`);
+    }
+  }
+});
+
 test('client: a fixed node stays in place while the graph settles around it', () => {
   const nodes = [
     { id: 'T1', type: 'topic', label: '话题' },

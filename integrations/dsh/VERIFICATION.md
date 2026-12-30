@@ -11,7 +11,7 @@ node --test test/*.test.mjs
 node --check index.js && node --check client.js
 ```
 
-37 tests pass. A `npm pack` tarball (27 files, 55.5 kB) installed and imported cleanly in a temp directory, with no private session/path hits. Coverage includes:
+38 tests pass. A `npm pack` tarball (27 files, 55.5 kB) installed and imported cleanly in a temp directory, with no private session/path hits. Coverage includes:
 
 - store: graph import/load, messages, evidence, scope labels, old topic-threads schema migration, empty-graph protection, idempotent message insert, timestamp repair
 - route: topic/date routing, children and cross-topic relations, raw-message fallback
@@ -21,7 +21,7 @@ node --check index.js && node --check client.js
 - settings: validation and persistence
 - API: reads, settings write, judge connectivity test, validation errors
 - runtime: `agent/pre-step` injection, short follow-up fallback, `turn/end` judge, invalid judge leaves the graph intact, topic-label update
-- client: module self-registration and the three slot registrations; force layout settles without overlaps, links stay closer than non-links, and a fixed (dragged) node stays pinned; topic clusters get packed apart (intra-cluster distances are >1.5x smaller than inter-cluster distances on the test graph), and a single-cluster graph falls back to ordinary force layout; a 125-node two-cluster graph must converge to a finite bounded layout (regression for the 三台电脑 blank canvas)
+- client: module self-registration and the three slot registrations; force layout settles without overlaps, links stay closer than non-links, and a fixed (dragged) node stays pinned; topic clusters get packed apart (intra-cluster distances are >1.5x smaller than inter-cluster distances on the test graph), and a single-cluster graph falls back to ordinary force layout; a 125-node two-cluster graph must converge to a finite bounded layout (regression for the 三台电脑 blank canvas); a 182-node three-cluster graph with 137 / 37 / 5 children must also settle (regression for the 阿呆工作复盘 blank canvas — the test fails without the per-node speed cap)
 - llm: DSH judge turns reasoning off when supported, retries once with a bigger budget after max-tokens or empty text, and reports a useful error after the retry is also cut off
 - store: `lastJudgeError` is cleared by a later successful judge turn
 
@@ -47,6 +47,7 @@ Validated against the running DSH Web UI through an authenticated headless Chrom
 - clicking a timeline leaf now stays on the timeline: the active tab remains 时间线, scrollTop 480 is unchanged, the leaf gets a `tt-tl-on` ring and the right `tt-details` panel shows its evidence. Hiding the details panel and then clicking another leaf reopens the panel on that leaf and still stays on 时间线 (graph canvas never appears)
 - the ruler is sticky while the tree scrolls and the wide 125-node ruler scrolls horizontally
 - the 125-node "三台电脑的分工与协作方案" scope exposed a layout bug: its early 80-tick budget stopped during the force overshoot (coordinates ~1e16) and the canvas went blank. The fix runs each phase to the alpha minimum (budget derived from alphaDecay), accepts only finite layouts with a plausible span, and rolls back to the ordinary force layout on any violation; a 125-node unit test guards the regression
+- a 182-node three-cluster scope (138 / 38 / 6, 179 edges) exposed a second blank canvas: the 137-link topic anchor reached ~4,000 px/tick on the first tick, both phases ran to the alpha minimum but the coordinates blew up to ~1e21, `sane()` rolled the layout back, and the ordinary warm start then also blew up (~1e20). `stepForceGraph` now caps each node's speed at `GRAPH_FORCE.maxSpeed = 120` per tick; the same scope (195 nodes after more messages, 192 edges) rendered its three clusters in the live 话题 → 节点图 view with no console errors. The new 182-node unit test fails on the pre-fix client and passes with the cap
 - judge reliability: `deepseek-flash` had 50/97 failed judge turns (34 `judge returned no valid JSON object`, 17 `DSH LLM returned empty text`); the DSH judge now asks for reasoning `off` when the route supports it, defaults `judgeMaxTokens` to 1200 and retries once with a larger budget on max-tokens/empty text; `lastJudgeError` only shows a failure while it is the latest finished judge state
 
 The layout references and trade-offs are recorded in `docs/LAYOUT.zh.md`.
