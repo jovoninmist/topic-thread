@@ -160,3 +160,26 @@ test('store: empty graph protection and replaceScope', () => {
     tmp.cleanup();
   }
 });
+
+test('store: lastJudgeError clears after a later successful judge', () => {
+  const tmp = tempDb();
+  const store = new Store(tmp.file);
+  try {
+    store.claimTurn('sid', 1);
+    store.finishTurn('sid', 1, 'failed', 'DSH LLM returned empty text', 'm');
+    assert.equal(store.lastJudgeError('dsh:sid')?.turn, 1);
+    assert.match(store.lastJudgeError('dsh:sid')?.error ?? '', /empty text/);
+
+    store.claimTurn('sid', 2);
+    store.finishTurn('sid', 2, 'done', null, 'm');
+    assert.equal(store.lastJudgeError('dsh:sid'), null);
+
+    store.claimTurn('sid', 3);
+    store.finishTurn('sid', 3, 'failed', 'boom', 'm');
+    assert.equal(store.lastJudgeError('dsh:sid')?.turn, 3);
+    assert.equal(store.lastJudgeError('dsh:sid')?.error, 'boom');
+  } finally {
+    store.close();
+    tmp.cleanup();
+  }
+});

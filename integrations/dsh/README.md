@@ -45,7 +45,7 @@
 | `fallbackToMessages` | 开 | 没命中话题时，回退到原始消息检索。 |
 | `judgeMode` | `dsh` | 判官/建图复用当前 DSH 环境的模型（默认）；可切到 `local`，并用 `judgeBaseUrl`/`judgeModel` 指向自己的 OpenAI 兼容端点。不填写独立 key 时不会额外计费。 |
 | `judgeTimeoutMs` | 60000 | 单次判官调用超时。 |
-| `judgeMaxTokens` | 600 | 判官输出上限。 |
+| `judgeMaxTokens` | 1200 | 判官输出上限（DSH 模式支持时会关闭 reasoning，并用一次翻倍重试兜住 max-tokens）。 |
 
 注入卡片的形态（作为 `user/message` 写入会话日志，来源标记为 `plugin:dsh-topic-threads`）：
 
@@ -77,6 +77,8 @@ DSH 0.2.2-rc.3 的 Web 客户端没有消费 `autoGenerate` 来生成 `Config` �
 ```
 
 `judgeMode: local` 只在你明确切换后生效；把 `judgeBaseUrl` / `judgeModel` 改成你自己的端点。local 的 `judgeTimeoutMs`、`judgeMaxTokens` 仍在设置里。
+
+DSH 模式下，判官会在模型支持时关闭 reasoning（避免推理把输出预算吃光），默认 `judgeMaxTokens=1200`；遇到 `max-tokens` 或空文本会自动用翻倍预算重试一次。排查记录见 [docs/JUDGE.zh.md](docs/JUDGE.zh.md)。
 
 数据库路径是启动时决定的，不放进运行时设置：
 
@@ -110,10 +112,10 @@ DSH 0.2.2-rc.3 的 Web 客户端没有消费 `autoGenerate` 来生成 `Config` �
 
 ## 面板
 
-左侧边栏的 **话题记忆** 入口打开一个独立面板：
+左侧边栏的 **话题记忆** 入口打开一个独立面板；每条会话的「对话 / 轨迹」旁也新增一个 **话题** 页签（`conversation.view`），scope 自动锁定当前会话，图表 / 时间线 / 搜索直接复用，不用再去侧栏切会话。嵌入视图隐藏重复的大标题，并按「轨迹」的紧凑框架：32px 工具条、0.5px 分隔线、20px 视图切换按钮；详情开关改成眼睛图标，图例与画布按钮无边框、默认半透明、hover/focus 时完全显形。视觉审计见 [docs/VISUAL-AUDIT.zh.md](docs/VISUAL-AUDIT.zh.md)。
 
-- **节点图**：话题（青）、事件（蓝）、事实（黄）、决定（紫）；点击/拖动节点；显示跨话题关系。
-- **时间线**：按日期分组。
+- **节点图**：话题（青）、事件（蓝）、事实（黄）、决定（紫）；按 topic 分簇的力导向布局（簇内连线引力 + 节点斥力 + 防重叠，簇间圆盘打包），话题簇带淡色圆角轮廓；参考 Obsidian 的进场淡入、随缩放渐显/渐隐的标签、悬停/选中聚光与缺省边中性色，焦点边带方向箭头，`↻ 重排` 可重播一次力导向；点击查看详情、拖动节点重排、滚轮缩放、拖动空白平移、双击空白复位；右侧详情栏可隐藏，图区会随之展开。布局选型见 [docs/LAYOUT.zh.md](docs/LAYOUT.zh.md)，视觉/交互参考见 [docs/DESIGN-REFERENCES.zh.md](docs/DESIGN-REFERENCES.zh.md)。
+- **时间线**：顶部是可横向滚动的时间标尺，按天分带（`12-26` / `12-27`），带内只显示时间刻度；所有话题根节点统一排在标尺下方的同一条横带（标签错层防重叠），子节点再向下按时间分叉成树。话题↔话题的关系用虚线；**点击节点只在时间线内选中并打开右侧详情**，保持当前页签和滚动位置，不跳回节点图。
 - **搜索**：按词元重叠搜索。
 - **证据**：选中节点后自动加载 `ev` 指向的原始消息。
 - **设置**：与插件行配置页相同的表单。

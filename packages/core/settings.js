@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   judgeBaseUrl: 'http://127.0.0.1:11434/v1',
   judgeModel: 'qwen2.5:7b',
   judgeTimeoutMs: 60000,
-  judgeMaxTokens: 600,
+  judgeMaxTokens: 1200,
 });
 
 export const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS);
